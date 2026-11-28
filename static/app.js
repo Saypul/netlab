@@ -343,10 +343,10 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a
 let upload = null;  // the upload in progress: {xhr, label}
 
 // guess the catalog device and version from a download's file name, e.g. vyos-1.4.0-generic-amd64.iso
-const FILE_HINTS = [[/vios.?l2/i, "viosl2"], [/vios/i, "vios"], [/c8000v/i, "c8000v"], [/(^|[^a-z])chr([^a-z]|$)|mikrotik|routeros/i, "mikrotik"],
+const FILE_HINTS = [[/vios.?l2/i, "viosl2"], [/vios/i, "vios"], [/c8000v|cat8000v/i, "catalyst8000v"], [/(^|[^a-z])chr([^a-z]|$)|mikrotik|routeros/i, "mikrotik"],
   [/vyos/i, "vyos"], [/openwrt/i, "openwrt"], [/cumulus/i, "cumulus"], [/opnsense/i, "opnsense"], [/pfsense/i, "pfsense"],
-  [/fgt|fortigate|fortios/i, "fortigate"], [/asav/i, "asav"], [/vsrx/i, "vsrx"], [/pa-vm|paloalto|pan-os/i, "paloalto"],
-  [/windows|win(7|10|11|20\d\d)/i, "windows"]];
+  [/fgt|fortigate|fortios/i, "fortinet"], [/asav/i, "asav"], [/vsrx/i, "vsrx"], [/pa-vm|paloalto|pan-os/i, "paloalto"],
+  [/windows|win(7|10|11|20\d\d)/i, "win"]];
 const guessDevice = (fname) => FILE_HINTS.find(([re]) => re.test(fname))?.[1];
 const guessVersion = (fname) => fname.match(/\d+(?:\.\d+)+/)?.[0] || "";
 
@@ -364,9 +364,8 @@ async function manageImages(key) {
   let seq = 0, searchTimer;
   async function loadIshare() {
     const n = ++seq, q = search.value.trim();
-    const query = q ? "q=" + encodeURIComponent(q) : device.value ? "key=" + encodeURIComponent(device.value) : "";
+    const query = q ? "q=" + encodeURIComponent(q) : "key=" + encodeURIComponent(device.value || "-");
     const note = (text) => found.replaceChildren(el("p", { class: "note", text }));
-    if (!query) return note("Type a name above to search ishare2.");
     note("Loading the ishare2 image list…");
     let r;
     try { r = await api("GET", "/ishare2?" + query); } catch (e) { if (n === seq) note("The ishare2 image list is unavailable: " + e.message); return; }
@@ -388,7 +387,9 @@ async function manageImages(key) {
     });
     found.replaceChildren(rows.length ? el("table", { class: "imgs" }, ...rows)
       : el("p", { class: "note", text: q ? `No ishare2 image matches "${q}".` : "ishare2 has no image for this device. Search by name above." }));
-    if (r.total > rows.length) found.append(el("p", { class: "note", text: `Showing ${rows.length} of ${r.total}. Type more of the name to narrow the list.` }));
+    const what = q ? `matching "${q}"` : device.value ? `for ${device.selectedOptions[0].text}` : "outside the device catalog";
+    found.prepend(el("p", { class: "note", text: `${r.total} ishare2 image${r.total === 1 ? "" : "s"} ${what}`
+      + (r.total > rows.length ? `, showing ${rows.length}. Type more of the name to narrow the list.` : ". Search by name to look through all of ishare2.") }));
   }
   search.oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(loadIshare, 300); };
   search.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); loadIshare(); } };
@@ -686,8 +687,9 @@ function devices() {
   for (const c of state.tpl.qemu_catalog) {
     if (have.has(c.key)) continue;
     const ram = c.ram >= 1024 ? `${+(c.ram / 1024).toFixed(1)} GB` : `${c.ram} MB`;
+    const vnc = c.console === "vnc" ? " Its console is graphical (VNC), which NetLab does not show yet: only its serial console opens." : "";
     out.push({ category: knownCategory(c.category), label: c.label, upload: c.key, missing: {
-      sub: `no image · ${ram} RAM · download`, title: `No image yet. Needs ${ram} RAM. Click to download one from ishare2 or upload your own.` } });
+      sub: `no image · ${ram} RAM${vnc ? " · VNC" : ""}`, title: `No image yet. Needs ${ram} RAM. Click to download one from ishare2 or upload your own.${vnc}` } });
   }
   return out;
 }

@@ -111,9 +111,9 @@ yang mengunduh dari labhub.eu.org (cadangan: drive.labhub.eu.org), jadi browser 
 - Ukuran dan MD5 setiap file dicek. Archive `.tgz`/`.tar`/`.zip` dibongkar, hanya disk `.qcow2` dan `.iso` yang diambil;
   file lain (template `.yml`, skrip, catatan) diabaikan dan tidak pernah dijalankan. Disk raw yang bernama `.qcow2`
   (umum di image EVE-NG) otomatis dikonversi ke qcow2.
-- Image yang cocok dengan katalog disimpan sebagai `<kunci>-<versi>`, misalnya `mikrotik-7.17` atau
-  `vios-159-3-m6`, sehingga setelan katalog ikut terpakai. Image lain disimpan dengan namanya di ishare2 dan
-  grupnya ditebak dari nama (misalnya `csr1000v` → Router); RAM per node bisa diubah di panel node.
+- Image disimpan dengan nama foldernya di ishare2 (huruf kecil), misalnya `vios-15.5.3m` atau `huaweiar1k-5.170`.
+  Nama itu mengikuti template EVE-NG/PNETLab, jadi setelan katalog langsung terpakai. Untuk ~55 image tanpa
+  template, grupnya ditebak dari nama. Image seperti ini terlihat dengan memilih **Other (custom image)** di dialog.
 - Daftar image (`labhub.json` dari rilis `ishare2-org/mirrors`) disimpan di `data/ishare2-index.json` dan
   diperbarui sehari sekali. Sumber lain bisa diatur dengan `NETLAB_ISHARE2_RELEASE`.
 - Image di ishare2 adalah unggahan komunitas; pastikan kamu berhak memakai image vendor yang diunduh.
@@ -158,20 +158,30 @@ Contoh MikroTik CHR (sudah terpasang di `data/images/qemu/mikrotik-chr-7.25/`):
 
 ### Katalog perangkat
 
-Daftar **Device** sudah berisi perangkat-perangkat berikut, dikelompokkan per tipe. Yang belum punya
-image tampil abu-abu. Untuk mengaktifkannya, taruh `.qcow2` di folder `data/images/qemu/<kunci>-<versi>/`,
-misalnya `data/images/qemu/fortigate-7.4.4/`. Setelan QEMU, RAM, dan nama interface diambil dari katalog.
+Katalog mengikuti ishare2: isinya ~140 perangkat yang image-nya tersedia di ishare2 (Cisco, Juniper, Huawei,
+Fortinet, Palo Alto, Check Point, H3C, Arista, Nokia, F5, VMware, dan lainnya). Setelannya (RAM, CPU, jumlah
+dan nama interface, network card, opsi QEMU) diambil dari template EVE-NG/PNETLab yang dipakai ishare2.
+Daftar **Device** mengelompokkannya per Router, Switch, Firewall, PC/Host, dan Other. Perangkat yang belum punya
+image tampil abu-abu; klik untuk download dari ishare2 atau upload sendiri.
 
-| Grup | Kunci folder → perangkat |
-|---|---|
-| Router | `mikrotik` MikroTik CHR · `vyos` VyOS · `vios` Cisco vIOS · `c8000v` Catalyst 8000v · `openwrt` OpenWrt |
-| Switch | `viosl2` Cisco vIOS-L2 · `cumulus` Cumulus VX |
-| Firewall | `opnsense` OPNsense · `pfsense` pfSense CE · `fortigate` FortiGate VM · `asav` Cisco ASAv · `vsrx` Juniper vSRX · `paloalto` Palo Alto VM-Series |
-| PC / Host | `linux` Linux VM · `windows` Windows |
+- Kunci folder sama dengan nama template EVE-NG: `vios`, `viosl2`, `csr1000vng`, `xrv9k`, `nxosv9k`, `veos`,
+  `vmxvcp`/`vmxvfp`, `vqfxre`/`vqfxpfe`, `vjunosrouter`, `vjunosswitch`, `huaweiar1k`, `ne40e`, `ce12800`,
+  `huaweiusg6kv`, `fortinet`, `paloalto`, `cpsg`, `win`, `linux`, dan seterusnya (lihat `qemu_catalog.json`).
+  Taruh `.qcow2` di `data/images/qemu/<kunci>-<versi>/`, misalnya `data/images/qemu/vios-15.9.3/`.
+- Nama lama tetap dikenali: `fortigate` → `fortinet`, `windows` → `win`, `c8000v`/`cat8000v` → `catalyst8000v`,
+  `iosv` → `vios`, `iosvl2` → `viosl2`.
+- Seperti EVE-NG, bus disk ditentukan dari nama file: `hda.qcow2` IDE, `virtioa.qcow2` virtio, `scsia.qcow2` SCSI;
+  nama lain memakai `disk_if` dari katalog.
+- vMX dan vQFX terdiri dari dua VM (VCP + VFP, RE + PFE) yang harus kamu sambungkan sendiri. vJunos-router dan
+  vJunos-switch cukup satu VM.
+- Perangkat bertanda **VNC** memakai console grafis di EVE-NG. NetLab baru punya console serial, jadi console-nya
+  bisa kosong.
+- Setelan katalog adalah default dari template dan belum diuji per vendor; yang sudah dicoba boot di NetLab:
+  MikroTik CHR dan Cisco vIOS. Semuanya bisa ditimpa lewat `netlab.json` di folder image.
+- Sebelum start, VM dicek dulu: kalau RAM-nya melebihi RAM bebas server dikurangi cadangan 256 MB
+  (`NETLAB_RAM_RESERVE_MB`), node ditolak start.
 
-Setelan katalog adalah default umum dan belum diuji per vendor, kecuali MikroTik CHR.
-Semuanya bisa ditimpa lewat `netlab.json` di folder image. Sebelum start, VM dicek dulu: kalau RAM-nya
-melebihi RAM bebas server dikurangi cadangan 256 MB (`NETLAB_RAM_RESERVE_MB`), node ditolak start.
+Membangun ulang katalog (mesin developer, perlu PyYAML dan internet): `python3 build_catalog.py`.
 
 ## Cloud (koneksi ke jaringan luar)
 

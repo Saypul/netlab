@@ -1,0 +1,2257 @@
+{
+ "source": "EVE-NG/PNETLab templates for the images listed by ishare2 (index 2026-03-14)",
+ "aliases": {
+  "iosv": "vios",
+  "iosvl2": "viosl2",
+  "cat8000v": "catalyst8000v",
+  "c8000v": "catalyst8000v",
+  "fortigate": "fortinet",
+  "windows": "win",
+  "huaweine40": "ne40e"
+ },
+ "devices": {
+  "6wind": {
+   "label": "6Wind vRouter",
+   "category": "router",
+   "cpu": 4,
+   "ram": 6144,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "eth",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "a10": {
+   "label": "A10 vThunder",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "acs": {
+   "label": "Cisco ACS",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "alpine": {
+   "label": "Alpine Linux",
+   "category": "host",
+   "ram": 1024,
+   "ifaces": 4
+  },
+  "alteon": {
+   "label": "Radware AlteonVA",
+   "category": "other",
+   "cpu": 2,
+   "ram": 6144,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "android": {
+   "label": "Android VM",
+   "category": "host",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "apstra": {
+   "label": "Apstra AOS/ZTP",
+   "category": "other",
+   "cpu": 2,
+   "ram": 6144,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "aruba": {
+   "label": "Aruba WiFi Controller",
+   "category": "other",
+   "cpu": 3,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "arubacx": {
+   "label": "Aruba OS-CX Virtual Switch",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 7,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "mgmt"
+   ],
+   "iface_prefix": "1/1/",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "asa": {
+   "label": "Cisco ASA",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "i82559er",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-smbios",
+    "type=1,product=asa5520"
+   ]
+  },
+  "asav": {
+   "label": "Cisco ASAv",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host",
+    "-rtc",
+    "base=utc"
+   ],
+   "iface_names": [
+    "Management0/0"
+   ],
+   "iface_prefix": "Gi0/",
+   "iface_start": 0
+  },
+  "barracuda": {
+   "label": "Barraccuda NGIPS",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "bigip": {
+   "label": "F5 BIG-IP LTM VE",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "brocadevadx": {
+   "label": "Brocade vADX",
+   "category": "other",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "c9800cl": {
+   "label": "Cisco C9800-CL WLC",
+   "category": "other",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 3,
+   "nic": "vmxnet3",
+   "iface_prefix": "Gi",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "catalyst8000v": {
+   "label": "Cisco Catalyst 8000v",
+   "category": "router",
+   "cpu": 1,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "vmxnet3",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host",
+    "-rtc",
+    "base=utc"
+   ],
+   "iface_prefix": "Gi",
+   "iface_start": 1
+  },
+  "cda": {
+   "label": "Cisco Context Directory Agent",
+   "category": "other",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "ce12800": {
+   "label": "Huawei CloudEngine 12800",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 12,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "MEth0/0/0",
+    "NULL0"
+   ],
+   "iface_prefix": "GE1/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "q35",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "ce6800": {
+   "label": "Huawei CloudEngine 6800",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 22,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "MEth0/0/0",
+    "NULL0"
+   ],
+   "iface_prefix": "GE1/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "q35",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "cips": {
+   "label": "Cisco IPS",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 5,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-smbios",
+    "type=1,product=IPS-4240/4255,version=1.0,family=IPS-4240/4255"
+   ]
+  },
+  "clearpass": {
+   "label": "Aruba ClearPass",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "console": "vnc"
+  },
+  "coeus": {
+   "label": "Cisco Web Security Appliance (WSA)",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 4096,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "cpsg": {
+   "label": "CheckPoint Security Gateway VE",
+   "category": "firewall",
+   "cpu": 4,
+   "ram": 6144,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "cpsg2": {
+   "label": "Check Point R81.20 Security Gateway (CP-SG-2)",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=2022-12-31"
+   ]
+  },
+  "cpsms": {
+   "label": "Check Point R81.20 Security Management Server (CP-SMS)",
+   "category": "firewall",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=2022-12-31"
+   ]
+  },
+  "csr1000v": {
+   "label": "Cisco CSR 1000V",
+   "category": "router",
+   "cpu": 1,
+   "ram": 3072,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "csr1000vng": {
+   "label": "Cisco CSR 1000V (XE 16.x)",
+   "category": "router",
+   "cpu": 4,
+   "ram": 6144,
+   "ifaces": 4,
+   "nic": "vmxnet3",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "ctxsdw": {
+   "label": "Citrix SD-WAN",
+   "category": "router",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "tn-mg0",
+    "tn-la0",
+    "tn-wa0",
+    "th-la1",
+    "th-la2"
+   ],
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "ctxsdwc": {
+   "label": "Citrix SD-WAN vManage",
+   "category": "other",
+   "cpu": 4,
+   "ram": 16384,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "eth",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "cucm": {
+   "label": "Cisco CUCM",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "vmxnet3",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "cumulus": {
+   "label": "Cumulus VX",
+   "category": "switch",
+   "cpu": 1,
+   "ram": 768,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "iface_names": [
+    "eth0"
+   ],
+   "iface_prefix": "swp",
+   "iface_start": 1
+  },
+  "cx": {
+   "label": "Huawei CloudExchange",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 12,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "LoopBack2147483647",
+    "NULL0"
+   ],
+   "iface_prefix": "Ethernet1/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "q35",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "cyberoam": {
+   "label": "Cyberoam FW",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 3,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "danos": {
+   "label": "DANOS vRouter",
+   "category": "router",
+   "cpu": 4,
+   "ram": 6144,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "dcnm": {
+   "label": "Cisco Data Center Network Manager",
+   "category": "other",
+   "cpu": 2,
+   "ram": 8192,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "eth0/mgmt",
+    "eth1/out",
+    "eth2/in"
+   ],
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "dellos10": {
+   "label": "Dell OS10 Virtualization",
+   "category": "switch",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 16,
+   "nic": "e1000",
+   "iface_names": [
+    "mgmt 1/1/1"
+   ],
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "dockerserver": {
+   "label": "Docker Server",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "esxi": {
+   "label": "VMWare ESXi",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "extremexos": {
+   "label": "ExtremeXOS",
+   "category": "switch",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "Nehalem",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "firepower": {
+   "label": "Cisco FirePower",
+   "category": "firewall",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "console": "vnc"
+  },
+  "firepower6": {
+   "label": "Cisco FirePower 6",
+   "category": "firewall",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 5,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "fortinet": {
+   "label": "Fortinet",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "iface_prefix": "port",
+   "iface_start": 1
+  },
+  "freenas": {
+   "label": "FreeNAS",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "h3cvbras1k": {
+   "label": "H3C vBRAS1000",
+   "category": "router",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvbras2k": {
+   "label": "H3C vBRAS2000",
+   "category": "router",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvfw1k": {
+   "label": "H3C vFW1000",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvfw2k": {
+   "label": "H3C vFW2000",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvlb1k": {
+   "label": "H3C vLB1000",
+   "category": "other",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvlb2k": {
+   "label": "H3C vLB2000",
+   "category": "other",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvsr1k": {
+   "label": "H3C vSR1000",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "h3cvsr2k": {
+   "label": "H3C vSR2000",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "Gi1/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "hillstone": {
+   "label": "HillStone SG6000",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "e0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "hpvsr": {
+   "label": "HP VSR1000",
+   "category": "router",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "em",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "console": "vnc"
+  },
+  "huaweiar1k": {
+   "label": "Huawei AR1000v",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "G0/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "huaweiusg6kv": {
+   "label": "Huawei USG6000v",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "huaweiwaf5k": {
+   "label": "Huawei WAF5000v",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "ikuai": {
+   "label": "iKuai",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "infoblox": {
+   "label": "Infoblox IPAM",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "ise": {
+   "label": "Cisco ISE",
+   "category": "other",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-smbios",
+    "type=1,product=KVM",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "isrv": {
+   "label": "Cisco ISRv",
+   "category": "router",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "vmxnet3",
+   "iface_prefix": "Gi",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "jspace": {
+   "label": "Junos Space",
+   "category": "other",
+   "cpu": 2,
+   "ram": 8192,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "juniper": {
+   "label": "Juniper vEVO Router",
+   "category": "router",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 17,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "re0:mgmt-0",
+    "pfe1",
+    "rpio2",
+    "rpio3",
+    "pfe4"
+   ],
+   "iface_prefix": "et-0/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-smbios",
+    "type=0,vendor=Bochs,version=Bochs",
+    "-smbios",
+    "type=3,manufacturer=Bochs",
+    "-smbios",
+    "type=1,manufacturer=Bochs,product=Bochs,serial=chassis_no=0:slot=0:type=1:assembly_id=0x0D20:platform=251:master=0:channelized=no",
+    "-cpu",
+    "qemu64"
+   ]
+  },
+  "junipervrr": {
+   "label": "Juniper RR",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "kali": {
+   "label": "Kali",
+   "category": "host",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "kerio": {
+   "label": "Kerio Control FW",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "WAN"
+   ],
+   "iface_prefix": "eth",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "linux": {
+   "label": "Linux",
+   "category": "host",
+   "cpu": 2,
+   "ram": 1024,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc",
+   "iface_prefix": "eth",
+   "iface_start": 0
+  },
+  "macos_simple_kvm": {
+   "label": "Apple MacOS Simple KVM",
+   "category": "host",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "e1000-82545em",
+   "extra": [
+    "-machine",
+    "q35",
+    "-cpu",
+    "Penryn,vendor=GenuineIntel,kvm=on,+sse3,+sse4.2,+aes,+xsave,+avx,+xsaveopt,+xsavec,+xgetbv1,+avx2,+bmi2,+smep,+bmi1,+fma,+movbe,+invtsc",
+    "-smbios",
+    "type=2"
+   ],
+   "console": "vnc"
+  },
+  "mikrotik": {
+   "label": "MikroTik CHR",
+   "category": "router",
+   "cpu": 1,
+   "ram": 256,
+   "ifaces": 4,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "disk_if": "ide",
+   "iface_prefix": "ether",
+   "iface_start": 1,
+   "iface_names": []
+  },
+  "nagios": {
+   "label": "Nagios",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "ne40e": {
+   "label": "Huawei NetEngine 40E",
+   "category": "router",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 12,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "LoopBack2147483647",
+    "NULL0"
+   ],
+   "iface_prefix": "Ethernet1/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "q35",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "ne5000e": {
+   "label": "Huawei NetEngine 5000E",
+   "category": "router",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 12,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "LoopBack2147483647",
+    "NULL0"
+   ],
+   "iface_prefix": "Ethernet1/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "q35",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "ne9000": {
+   "label": "Huawei NetEngine 9000",
+   "category": "router",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 12,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "LoopBack2147483647",
+    "NULL0"
+   ],
+   "iface_prefix": "Ethernet1/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "q35",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "nsvpx": {
+   "label": "Citrix Netscaler",
+   "category": "other",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "nsx": {
+   "label": "VMWare NSX",
+   "category": "other",
+   "cpu": 4,
+   "ram": 16384,
+   "ifaces": 1,
+   "nic": "e1000",
+   "iface_names": [
+    "mgmt/eth0"
+   ],
+   "iface_prefix": "eth",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "nxosv9k": {
+   "label": "Cisco NX-OSv 9K",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 8192,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "openstack": {
+   "label": "Openstack",
+   "category": "other",
+   "cpu": 3,
+   "ram": 6144,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "openwrt": {
+   "label": "OpenWrt",
+   "category": "router",
+   "cpu": 1,
+   "ram": 128,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "opnsense": {
+   "label": "OPNsense",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 1024,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc",
+   "iface_prefix": "vtnet",
+   "iface_start": 0
+  },
+  "ostinato": {
+   "label": "Ostinato",
+   "category": "host",
+   "cpu": 1,
+   "ram": 512,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "osx": {
+   "label": "Apple OSX",
+   "category": "host",
+   "cpu": 4,
+   "ram": 3072,
+   "ifaces": 1,
+   "nic": "e1000-82545em",
+   "extra": [
+    "-machine",
+    "q35",
+    "-cpu",
+    "Penryn,vendor=GenuineIntel",
+    "-smbios",
+    "type=2"
+   ],
+   "console": "vnc"
+  },
+  "paloalto": {
+   "label": "Palo Alto VM-Series",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 6656,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "console": "vnc",
+   "iface_names": [
+    "mgmt"
+   ],
+   "iface_prefix": "ethernet1/",
+   "iface_start": 1
+  },
+  "panabit": {
+   "label": "Panabit",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 5,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "em",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "panorama": {
+   "label": "Palo Alto Panorama",
+   "category": "firewall",
+   "cpu": 4,
+   "ram": 16384,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "pfsense": {
+   "label": "pfSense",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "iface_prefix": "vtnet",
+   "iface_start": 0
+  },
+  "phoebe": {
+   "label": "Cisco Email Security Appliance (ESA)",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 4096,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "prime": {
+   "label": "Cisco Prime Infra",
+   "category": "other",
+   "cpu": 4,
+   "ram": 12288,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-smbios",
+    "type=1,manufacturer=VMware",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "proxmox": {
+   "label": "Proxmox",
+   "category": "other",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "pulse": {
+   "label": "Pulse Secure",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "rg": {
+   "label": "Ruijie vRoute",
+   "category": "router",
+   "cpu": 1,
+   "ram": 1000,
+   "ifaces": 10,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "n/a"
+   ],
+   "iface_prefix": "G0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "riverbed": {
+   "label": "Riverbed",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "scrutinizer": {
+   "label": "Pixia Scrutinizer",
+   "category": "other",
+   "cpu": 4,
+   "ram": 6144,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "silveredge": {
+   "label": "Silver Peak Unity Edge",
+   "category": "router",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "silverorch": {
+   "label": "Silver Peak Unity Orchestrator",
+   "category": "other",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "sonicwall": {
+   "label": "SonicWall FW",
+   "category": "firewall",
+   "cpu": 4,
+   "ram": 6144,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "X",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "sophosutm": {
+   "label": "Sophos UTM",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "eth",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "sophosxg": {
+   "label": "Sophos XG",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "PortA",
+    "PortB",
+    "PortC",
+    "PortD",
+    "PortE",
+    "PortF",
+    "PortG",
+    "PortH",
+    "PortI",
+    "PortJ"
+   ],
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "stealth": {
+   "label": "Cisco StealthWatch",
+   "category": "firewall",
+   "cpu": 3,
+   "ram": 8192,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "sterra": {
+   "label": "S-Terra",
+   "category": "firewall",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "console": "vnc"
+  },
+  "timos": {
+   "label": "Nokia 7750 VSR",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "Not Used"
+   ],
+   "iface_prefix": "p1/1/",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "timos-ng": {
+   "label": "Nokia 7750 VSR NG",
+   "category": "router",
+   "cpu": 2,
+   "ram": 6144,
+   "ifaces": 10,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "bof"
+   ],
+   "iface_prefix": "p1/1/",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "timoscpm-ng": {
+   "label": "Nokia 7750 CPM NG",
+   "category": "router",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "timosiom-ng": {
+   "label": "Nokia 7750 IOM NG",
+   "category": "router",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 10,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "titanium": {
+   "label": "Cisco NX-OSv (Titanium)",
+   "category": "switch",
+   "cpu": 1,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "trex": {
+   "label": "Cisco TRex",
+   "category": "other",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "ucspe": {
+   "label": "Cisco UCS-PE",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "vcenter": {
+   "label": "VMWare vCenter",
+   "category": "other",
+   "cpu": 2,
+   "ram": 10240,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "veloedge": {
+   "label": "Velocloud Edge",
+   "category": "router",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "G",
+   "iface_start": 1,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "velogw": {
+   "label": "Velocloud Gateway",
+   "category": "other",
+   "cpu": 4,
+   "ram": 8192,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "Internet",
+    "Handoff"
+   ],
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "veloorch": {
+   "label": "Velocloud Orchestrator",
+   "category": "other",
+   "cpu": 4,
+   "ram": 16384,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "eth0/mgmt"
+   ],
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "veos": {
+   "label": "Arista vEOS",
+   "category": "switch",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 9,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "versaana": {
+   "label": "Versa Analytics",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 3,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "versadir": {
+   "label": "Versa Director",
+   "category": "other",
+   "cpu": 2,
+   "ram": 8192,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ],
+   "console": "vnc"
+  },
+  "versafvnf": {
+   "label": "Versa FlexVNF",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vios": {
+   "label": "Cisco vIOS",
+   "category": "router",
+   "cpu": 1,
+   "ram": 512,
+   "ifaces": 4,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "iface_prefix": "Gi0/",
+   "iface_start": 0
+  },
+  "viosl2": {
+   "label": "Cisco vIOS-L2",
+   "category": "switch",
+   "cpu": 1,
+   "ram": 768,
+   "ifaces": 8,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc",
+    "-cpu",
+    "host"
+   ],
+   "iface_prefix": "Gi0/",
+   "iface_start": 0
+  },
+  "vjunosevoefi": {
+   "label": "Juniper vJunos-Evolved (EFI)",
+   "category": "router",
+   "ram": 8192,
+   "ifaces": 12,
+   "cpu": 4,
+   "iface_names": [
+    "re0:mgmt-0"
+   ],
+   "iface_prefix": "et-0/0/",
+   "iface_start": 0
+  },
+  "vjunosrouter": {
+   "label": "Juniper vJunos-router",
+   "category": "router",
+   "ram": 5120,
+   "ifaces": 10,
+   "cpu": 4,
+   "iface_names": [
+    "fxp0"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0,
+   "extra": [
+    "-smbios",
+    "type=1,product=VM-VMX,family=lab"
+   ]
+  },
+  "vjunosswitch": {
+   "label": "Juniper vJunos-switch",
+   "category": "switch",
+   "ram": 5120,
+   "ifaces": 10,
+   "cpu": 4,
+   "iface_names": [
+    "fxp0"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0,
+   "extra": [
+    "-smbios",
+    "type=1,product=VM-VEX,family=lab"
+   ]
+  },
+  "vmx": {
+   "label": "Juniper vMX",
+   "category": "router",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 6,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ]
+  },
+  "vmxvcp": {
+   "label": "Juniper vMX VCP",
+   "category": "router",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vmxvfp": {
+   "label": "Juniper vMX VFP",
+   "category": "router",
+   "cpu": 3,
+   "ram": 4096,
+   "ifaces": 12,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vnam": {
+   "label": "Cisco vNAM",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "console": "vnc"
+  },
+  "vqfxpfe": {
+   "label": "Juniper vQFX PFE",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  },
+  "vqfxre": {
+   "label": "Juniper vQFX RE",
+   "category": "switch",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 15,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vsrx": {
+   "label": "Juniper vSRX",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "iface_names": [
+    "fxp0"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0
+  },
+  "vsrx30": {
+   "label": "Juniper vSRX3.0",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 8,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "fxp0/mgmt"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "qemu64,+ssse3,+sse4.1,+sse4.2,+x2apic,+aes,pclmulqdq",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "vsrxng": {
+   "label": "Juniper vSRX NextGen",
+   "category": "firewall",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "vtbond": {
+   "label": "Viptela vBond",
+   "category": "other",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "iface_names": [
+    "eth0"
+   ],
+   "iface_prefix": "ge0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vtedge": {
+   "label": "Viptela vEdge",
+   "category": "router",
+   "cpu": 1,
+   "ram": 1024,
+   "ifaces": 5,
+   "nic": "e1000",
+   "iface_names": [
+    "eth0"
+   ],
+   "iface_prefix": "ge0/",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vtmgmt": {
+   "label": "Viptela vManage",
+   "category": "other",
+   "cpu": 4,
+   "ram": 16384,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "eth",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vtsmart": {
+   "label": "Viptela vSmart",
+   "category": "other",
+   "cpu": 2,
+   "ram": 2048,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "iface_prefix": "eth",
+   "iface_start": 0,
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host"
+   ]
+  },
+  "vwaas": {
+   "label": "Cisco vWAAS",
+   "category": "other",
+   "cpu": 1,
+   "ram": 4096,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-smbios",
+    "type=1,manufacturer=Cisco Systems Inc.,product=KVM"
+   ]
+  },
+  "vwlc": {
+   "label": "Cisco vWLC",
+   "category": "other",
+   "cpu": 1,
+   "ram": 2048,
+   "ifaces": 2,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ]
+  },
+  "vyos": {
+   "label": "VyOS",
+   "category": "router",
+   "cpu": 1,
+   "ram": 512,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-rtc",
+    "base=utc"
+   ],
+   "iface_prefix": "eth",
+   "iface_start": 0
+  },
+  "win": {
+   "label": "Windows",
+   "category": "host",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "e1000",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "qemu64,+fsgsbase"
+   ],
+   "console": "vnc",
+   "disk_if": "ide"
+  },
+  "win10": {
+   "label": "Windows 10",
+   "category": "host",
+   "cpu": 4,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "host,+fsgsbase"
+   ],
+   "console": "vnc"
+  },
+  "winserver": {
+   "label": "Windows Server",
+   "category": "host",
+   "cpu": 1,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc",
+    "-cpu",
+    "qemu64,+fsgsbase"
+   ],
+   "console": "vnc"
+  },
+  "xrv": {
+   "label": "Cisco XRv",
+   "category": "router",
+   "cpu": 1,
+   "ram": 3072,
+   "ifaces": 4,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc,usb=off",
+    "-rtc",
+    "base=utc,driftfix=slew"
+   ]
+  },
+  "xrv9k": {
+   "label": "Cisco XRv 9000",
+   "category": "router",
+   "cpu": 4,
+   "ram": 16384,
+   "ifaces": 7,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-smbios",
+    "type=1,manufacturer=cisco,product=Cisco IOS XRv 9000",
+    "-machine",
+    "pc,usb=off",
+    "-rtc",
+    "base=utc,driftfix=slew",
+    "-cpu",
+    "host"
+   ]
+  },
+  "zabbix": {
+   "label": "Zabbix",
+   "category": "other",
+   "cpu": 2,
+   "ram": 4096,
+   "ifaces": 1,
+   "nic": "virtio-net-pci",
+   "extra": [
+    "-machine",
+    "pc"
+   ],
+   "console": "vnc"
+  }
+ }
+}

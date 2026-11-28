@@ -27,22 +27,12 @@ HEADERS = {"User-Agent": "NetLab"}
 CHUNK = 2 ** 20
 ARCHIVES = (".tgz", ".tar.gz", ".tar", ".zip")
 
-# ishare2 name prefix -> (catalog key, tag kept in the version so e.g. vsrxng and vsrx30 stay apart)
-PREFIXES = {
-    "mikrotik": ("mikrotik", ""), "vyos": ("vyos", ""), "vios": ("vios", ""), "iosv": ("vios", ""),
-    "viosl2": ("viosl2", ""), "iosvl2": ("viosl2", ""), "c8000v": ("c8000v", ""), "cat8000v": ("c8000v", ""),
-    "catalyst8000v": ("c8000v", ""), "openwrt": ("openwrt", ""), "cumulus": ("cumulus", ""),
-    "opnsense": ("opnsense", ""), "pfsense": ("pfsense", ""), "fortinet-fgt": ("fortigate", ""),
-    "asav": ("asav", ""), "vsrx": ("vsrx", ""), "vsrxng": ("vsrx", "ng"), "vsrx30": ("vsrx", "30"),
-    "paloalto": ("paloalto", ""), "linux": ("linux", ""), "win": ("windows", ""), "win10": ("windows", "10"),
-    "winserver": ("windows", "server"),
-}
 # group for images outside the catalog, by name
 CATEGORY_HINTS = [
-    ("switch", r"veos|nxos|cat9k|cat9000|arubacx|dellos|extreme|vqfx|vjunosswitch|ce12800|ce6800|picos|ruijieswitch|h3cvswitch"),
-    ("router", r"csr1000v|xrv|isrv|vmx|junipervrr|vjunos|huaweiar|ne40|ne5000|ne9000|timos|h3cvsr|danos|tnsr|6wind|128t|velo|vtedge|hpvsr|ruijieroute"),
-    ("firewall", r"^asa|firepower|ftd|cpsg|sophos|sonicwall|barracuda|hillstone|usg6|kerio|untangle|watchguard|h3cvfw|fortinet|stealth|clavister|cyberoam|ruijiefirewall"),
-    ("host", r"kali|alpine|freebsd|ubuntu|centos|debian|macos|osx|android"),
+    ("switch", r"^(cat9k|cat9000|nxosv9300|picos|ruijieswitch|h3cvswitch|extremevoss|arubanet)"),
+    ("router", r"^(128t|iosxrv|tnsr|ruijieroute|vpp|junos|vjunosevo)"),
+    ("firewall", r"^(ftd|fmc|untangle|watchguard|clavister|ruijiefirewall|vips|forescout|alienvault)"),
+    ("host", r"^(freebsd|server-tcl|tcl|ccie-host|wanem|pihole|jumpserver)"),
 ]
 
 _lock = threading.Lock()
@@ -90,20 +80,19 @@ def _kept(filename):
 
 
 def target(entry):
-    """(NetLab image name, catalog key or None, netlab.json) for an index entry."""
-    name = entry["name"]
-    low = name.lower()
-    hits = [p for p in PREFIXES if low == p or (low.startswith(p) and low[len(p)] in "-_ ")]
-    if hits:
-        p = max(hits, key=len)
-        key, tag = PREFIXES[p]
-        version = _slug("-".join(filter(None, [tag, name[len(p):].lstrip("-_ ")])))
-        return (f"{key}-{version}" if version else key)[:64].rstrip("-._"), key, {}
-    category = next((c for c, rx in CATEGORY_HINTS if re.search(rx, low)), "other")
-    slug = _slug(name)[:64].rstrip("-._") or f"ishare2-{entry['id']}"
-    if not slug[0].isalnum():
-        slug = "x" + slug[:63]
-    return slug, None, {"label": name[:60], "category": category}
+    """(NetLab image name, catalog key or None, netlab.json) for an index entry.
+
+    ishare2 folders are named after EVE-NG templates like NetLab's catalog, so the name is kept:
+    vios-15.5.3M -> vios-15.5.3m (Cisco vIOS), huaweiar1k-5.170 -> huaweiar1k-5.170 (Huawei AR1000v).
+    """
+    name = re.sub(r"-+", "-", _slug(entry["name"]).replace("_", "-"))[:64].rstrip("-.") or f"ishare2-{entry['id']}"
+    if not name[0].isalnum():
+        name = "x" + name[:63]
+    key = engine._catalog_key(name)
+    if key:
+        return name, key, {}
+    category = next((c for c, rx in CATEGORY_HINTS if re.search(rx, name)), "other")
+    return name, None, {"label": entry["name"][:60], "category": category}
 
 
 def search(key=None, q=""):
@@ -113,7 +102,7 @@ def search(key=None, q=""):
     out = []
     for e in data["QEMU"]:
         name, k, _ = target(e)
-        if key and k != key:
+        if key and k != (None if key == "-" else key):  # "-": images outside the catalog
             continue
         if q and q not in e["name"].lower():
             continue

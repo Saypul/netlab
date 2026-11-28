@@ -44,42 +44,13 @@ TEMPLATES = {
              "ram": 1024, "cpu": 1, "consoles": ["serial"]},
 }
 
-# Known QEMU appliances, grouped by category. An image folder data/images/qemu/<key>-<version>/
-# (e.g. opnsense-24.7, mikrotik-chr-7.25) picks up these defaults; its netlab.json overrides them.
+# Known QEMU appliances: the devices ishare2 has images for, with settings from their EVE-NG/PNETLab
+# templates (qemu_catalog.json, made by build_catalog.py). An image folder data/images/qemu/<key>-<version>/
+# (e.g. vios-15.9.3, huaweiar1k-5.170) picks up these defaults; its netlab.json overrides them.
 # iface_names name the first ports (management), the rest are iface_prefix + number.
-QEMU_CATALOG = {
-    # routers
-    "mikrotik": {"label": "MikroTik CHR", "category": "router", "nic": "e1000", "disk_if": "ide",
-                 "ram": 256, "ifaces": 4, "iface_prefix": "ether", "iface_start": 1},
-    "vyos": {"label": "VyOS", "category": "router", "ram": 512, "ifaces": 4},
-    "vios": {"label": "Cisco vIOS", "category": "router", "nic": "e1000", "ram": 512, "ifaces": 4,
-             "iface_prefix": "Gi0/", "iface_start": 0},
-    "c8000v": {"label": "Cisco Catalyst 8000v", "category": "router", "ram": 4096, "cpu": 1, "ifaces": 4,
-               "iface_prefix": "Gi", "iface_start": 1},
-    "openwrt": {"label": "OpenWrt", "category": "router", "ram": 128, "ifaces": 3},
-    # switches
-    "viosl2": {"label": "Cisco vIOS-L2", "category": "switch", "nic": "e1000", "ram": 768, "ifaces": 8,
-               "iface_prefix": "Gi0/", "iface_start": 0},
-    "cumulus": {"label": "Cumulus VX", "category": "switch", "ram": 768, "ifaces": 8,
-                "iface_names": ["eth0"], "iface_prefix": "swp", "iface_start": 1},
-    # firewalls
-    "opnsense": {"label": "OPNsense", "category": "firewall", "ram": 1024, "ifaces": 4,
-                 "iface_prefix": "vtnet", "iface_start": 0},
-    "pfsense": {"label": "pfSense CE", "category": "firewall", "ram": 1024, "ifaces": 4,
-                "iface_prefix": "vtnet", "iface_start": 0},
-    "fortigate": {"label": "FortiGate VM", "category": "firewall", "ram": 2048, "ifaces": 4,
-                  "iface_prefix": "port", "iface_start": 1},
-    "asav": {"label": "Cisco ASAv", "category": "firewall", "ram": 2048, "ifaces": 4,
-             "iface_names": ["Management0/0"], "iface_prefix": "Gi0/", "iface_start": 0},
-    "vsrx": {"label": "Juniper vSRX", "category": "firewall", "cpu": 2, "ram": 4096, "ifaces": 4,
-             "iface_names": ["fxp0"], "iface_prefix": "ge-0/0/", "iface_start": 0},
-    "paloalto": {"label": "Palo Alto VM-Series", "category": "firewall", "cpu": 2, "ram": 6656, "ifaces": 4,
-                 "iface_names": ["mgmt"], "iface_prefix": "ethernet1/", "iface_start": 1},
-    # hosts
-    "linux": {"label": "Linux VM", "category": "host", "ram": 512, "ifaces": 1},
-    "windows": {"label": "Windows", "category": "host", "nic": "e1000", "disk_if": "ide", "cpu": 2,
-                "ram": 4096, "ifaces": 1},
-}
+_catalog = json.loads((BASE / "qemu_catalog.json").read_text())
+QEMU_CATALOG = _catalog["devices"]
+CATALOG_ALIASES = _catalog["aliases"]  # other folder prefixes for a device, e.g. iosv -> vios, NetLab 1.x names
 ADMIN = "admin"  # sees and manages every user's labs
 NAME_PREFIX = {"router": "R", "switch": "SW", "firewall": "FW", "host": "PC", "other": "VM"}
 RAM_RESERVE_MB = int(os.environ.get("NETLAB_RAM_RESERVE_MB", 256))
@@ -233,23 +204,30 @@ def delete_lab(lab_id):
     shutil.rmtree(NODES / lab_id, ignore_errors=True)
 
 
-def _catalog_key(name):
-    keys = [k for k in QEMU_CATALOG if name == k or name.startswith(k + "-")]
+def _catalog_prefix(name):
+    """Longest catalog key or alias the folder name starts with (as written), or None."""
+    keys = [k for k in list(QEMU_CATALOG) + list(CATALOG_ALIASES) if name == k or name.startswith(k + "-")]
     return max(keys, key=len) if keys else None
+
+
+def _catalog_key(name):
+    p = _catalog_prefix(name)
+    return CATALOG_ALIASES.get(p, p)
 
 
 def image_meta(name):
     """Catalog defaults for an image folder, overridden by its netlab.json."""
     d = IMAGES / name
     meta = json.loads((d / "netlab.json").read_text()) if (d / "netlab.json").exists() else {}
-    key = meta.get("template") if meta.get("template") in QEMU_CATALOG else _catalog_key(name)
+    prefix = _catalog_prefix(name)
+    key = meta.get("template") if meta.get("template") in QEMU_CATALOG else CATALOG_ALIASES.get(prefix, prefix)
     base = QEMU_CATALOG.get(key, {})
-    version = name[len(key) + 1:] if key and name.startswith(key + "-") else ""
+    version = name[len(prefix) + 1:] if prefix and name.startswith(prefix + "-") else ""
     out = {"name": name, "template": key, "category": "other", "nic": "virtio-net-pci", "disk_if": "virtio",
            "cpu": 1, "ram": TEMPLATES["qemu"]["ram"], "ifaces": TEMPLATES["qemu"]["ifaces"]}
     out.update(base)
     out["label"] = f"{base['label']} {version}".strip() if base else name
-    if "huawei" in name.lower():
+    if "huawei" in (name + out["label"]).lower():
         out["backspace"] = "ctrl-h"  # VRP serial console erases with ^H, not DEL
     out.update(meta)
     return out
@@ -409,8 +387,8 @@ def delete_image(name):
 
 
 def templates():
-    catalog = [{"key": k, "label": v["label"], "category": v["category"], "ram": v["ram"]}
-               for k, v in QEMU_CATALOG.items()]
+    catalog = [{"key": k, "label": v["label"], "category": v["category"], "ram": v["ram"], "console": v.get("console")}
+               for k, v in sorted(QEMU_CATALOG.items(), key=lambda kv: kv[1]["label"].lower())]
     return {"templates": TEMPLATES, "qemu_images": qemu_images(), "qemu_catalog": catalog, "clouds": clouds(),
             "qemu_available": bool(shutil.which("qemu-system-x86_64"))}
 
@@ -985,7 +963,7 @@ def _qemu_start(lab, node):
         ov = ndir / base.name
         if not ov.exists():
             sh(["qemu-img", "create", "-f", "qcow2", "-F", "qcow2", "-b", str(base), str(ov)])
-        drives += ["-drive", f"file={ov},if={meta.get('disk_if', 'virtio')},index={i}"]
+        drives += ["-drive", f"file={ov},if={_disk_bus(base.name, meta)},index={i}"]
     iso = img_dir / "cdrom.iso"
     if iso.exists():  # shared read-only; boot the disk, fall back to the CD while the disk is blank
         drives += ["-drive", f"file={iso},format=raw,media=cdrom,readonly=on,if=ide,index=2", "-boot", "order=cd"]
@@ -1007,7 +985,11 @@ def _qemu_start(lab, node):
             mac = "50:00:" + ":".join(_h(lab_id, nid, i, n=8)[j:j + 2] for j in range(0, 8, 2))
             args += ["-netdev", f"tap,id=n{i},ifname={tap},script=no,downscript=no",
                      "-device", f"{nic},netdev=n{i},mac={mac}"]
-    args += meta.get("extra", [])
+    extra = list(meta.get("extra", []))
+    if not Path("/dev/kvm").exists():  # "-cpu host" needs KVM; fall back to qemu's default cpu
+        extra = [a for i, a in enumerate(extra) if not ((a == "-cpu" and extra[i + 1:i + 2] == ["host"])
+                                                        or (a == "host" and extra[i - 1:i] == ["-cpu"]))]
+    args += extra
     log = open(ndir / "qemu.log", "ab")
     proc = subprocess.Popen(args, stdout=log, stderr=log, stdin=subprocess.DEVNULL, start_new_session=True)
     time.sleep(0.5)
@@ -1015,6 +997,14 @@ def _qemu_start(lab, node):
         _qemu_del_taps(lab_id, node)
         raise LabError("qemu exited at start; see " + str(ndir / "qemu.log"))
     _qemu_state_file(lab_id, nid).write_text(json.dumps({"pid": proc.pid, "port": port}))
+
+
+def _disk_bus(filename, meta):
+    """EVE-NG disk names pick the bus: hda.qcow2 IDE, virtioa.qcow2 virtio, scsia.qcow2 SCSI."""
+    m = re.match(r"(hd|virtio|scsi|sata)[a-z]\.qcow2$", filename)
+    if m:
+        return {"hd": "ide", "sata": "ide"}.get(m.group(1), m.group(1))
+    return meta.get("disk_if", "virtio")
 
 
 def _qemu_del_taps(lab_id, node):
