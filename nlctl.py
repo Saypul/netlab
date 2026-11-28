@@ -53,7 +53,12 @@ def api(method, path, body=None, timeout=150):
 def iface_name(node, i, images):
     meta = images.get(node.get("image")) or {}
     named, prefix, start = meta.get("iface_names", []), meta.get("iface_prefix", "eth"), meta.get("iface_start", 0)
-    return named[i] if i < len(named) else f"{prefix}{i - len(named) + start}"
+    if i < len(named):
+        return named[i]
+    j, per = i - len(named), meta.get("iface_per_slot")
+    if per:  # slot/port numbering, e.g. vIOS-L2 Gi0/0..Gi0/3, Gi1/0..
+        return f"{prefix}{meta['iface_slot'] + j // per}{meta['iface_sep']}{j % per + start}"
+    return f"{prefix}{j + start}"
 
 
 def find(lab, ref):

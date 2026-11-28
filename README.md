@@ -175,6 +175,10 @@ image tampil abu-abu; klik untuk download dari ishare2 atau upload sendiri.
 - Network card juga mengikuti EVE-NG: template yang tidak menyebut `qemu_nic` memakai e1000 (NX-OSv 9K, vEOS,
   CSR1000v, ASAv, vSRX, Palo Alto, Windows, dan lainnya). Kartu virtio dijalankan dengan `ctrl_vlan=off`, jadi
   QEMU tidak membuang frame VLAN yang tidak didaftarkan guest. Trunk 802.1Q meneruskan semua VLAN seperti kabel.
+- Nama port mengikuti nama di VM, sama seperti EVE-NG: vIOS-L2 `Gi0/0`–`Gi0/3` lalu `Gi1/0`, NX-OSv 9K `mgmt0` lalu
+  `Ethernet1/1`, vEOS `Management1` lalu `Ethernet1`, CSR1000v `GigabitEthernet1`, XRv9k `MgmtEth0/RP0/CPU0/0` +
+  2 port `unused` lalu `GigabitEthernet0/0/0/0`, vSRX 3.0 `fxp0` lalu `ge-0/0/0`. Label di kabel memakai singkatan
+  yang juga dipakai perangkatnya (`Gi1/1`, `Eth1/1`).
 - Huawei NE40E/NE5000E/NE9000/CX: port pertama `GE0/0/0` (management), port kedua `unused` (tidak terhubung
   ke interface mana pun), port data `Ethernet1/0/0` mulai dari port ketiga. CE6800/CE12800: `MEth0/0/0`, `unused`,
   lalu `GE1/0/x`. Image NE40E yang diuji hanya meneruskan trafik tanpa tag; trunk 802.1Q, Vlanif, dan

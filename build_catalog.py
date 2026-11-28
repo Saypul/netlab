@@ -35,8 +35,7 @@ OVERRIDES = {
     "vyos": {"label": "VyOS", "category": "router", "ram": 512, "ifaces": 4, "iface_prefix": "eth", "iface_start": 0},
     "vios": {"label": "Cisco vIOS", "category": "router", "nic": "e1000", "ram": 512, "ifaces": 4,
              "iface_prefix": "Gi0/", "iface_start": 0},
-    "viosl2": {"label": "Cisco vIOS-L2", "category": "switch", "nic": "e1000", "ram": 768, "ifaces": 8,
-               "iface_prefix": "Gi0/", "iface_start": 0},
+    "viosl2": {"label": "Cisco vIOS-L2", "category": "switch", "nic": "e1000", "ram": 768, "ifaces": 8},
     "catalyst8000v": {"label": "Cisco Catalyst 8000v", "category": "router", "ram": 4096, "ifaces": 4,
                       "iface_prefix": "Gi", "iface_start": 1},
     "openwrt": {"label": "OpenWrt", "category": "router", "ram": 128, "ifaces": 3},
@@ -142,6 +141,37 @@ def load_yaml(text):
     return t if isinstance(t, dict) and t.get("type") == "qemu" else None
 
 
+def ports(names, prefix, start=0, **slots):
+    return {"iface_names": names, "iface_prefix": prefix, "iface_start": start,
+            **{f"iface_{k}": v for k, v in slots.items()}}
+
+
+# EVE-NG names these templates' ports in code (html/includes/__node.php), ignoring the template's
+# eth_name/eth_format; NetLab follows it so cable labels match the console. Names are written the way the
+# device prints them (EVE-NG shortens some, e.g. E1/1 for NX-OS Ethernet1/1).
+EVE_PORTS = {
+    "a10": ports(["Mgmt"], "E", 1), "acs": ports([], "G"), "asa": ports([], "eth"),
+    "asav": ports(["Mgmt0/0"], "Gi0/"), "aruba": ports(["unused"], "G0/0/"), "bigip": ports(["mgmt"], "1.", 1),
+    "cips": ports(["Mgmt0/0"], "Gi0/"), "coeus": ports(["M1"], "P", 1), "cpsg": ports([], "eth"),
+    "clearpass": ports([], "eth", 1), "csr1000v": ports([], "GigabitEthernet", 1),
+    "csr1000vng": ports([], "GigabitEthernet", 1), "cumulus": ports(["eth0"], "swp", 1),
+    "extremexos": ports(["Mgmt"], "port", 1), "firepower": ports(["Mgmt0/0"], "Gi0/"),
+    "firepower6": ports(["Mgmt0/0"], "Gi0/"), "fortinet": ports([], "port", 1),
+    "hpvsr": ports([], "GigabitEthernet", 0, slot=1, per_slot=1, sep="/"),
+    "huaweiusg6kv": ports(["GE0/0/0"], "GE1/0/"), "ise": ports([], "GigabitEthernet"),
+    "prime": ports([], "GigabitEthernet"), "nsvpx": ports(["0/1"], "1/", 1), "olive": ports([], "em"),
+    "paloalto": ports(["mgmt"], "ethernet1/", 1), "phoebe": ports(["Mgmt"], "Data", 1),
+    "nxosv9k": ports(["mgmt0"], "Ethernet1/", 1), "titanium": ports(["mgmt0"], "Ethernet2/", 1),
+    "veos": ports(["Management1"], "Ethernet", 1), "vios": ports([], "GigabitEthernet0/"),
+    "viosl2": ports([], "GigabitEthernet", 0, slot=0, per_slot=4, sep="/"),
+    "vmx": ports(["fxp0", "int"], "ge-0/0/"), "infoblox": ports(["MGMT"], "LAN", 1),
+    "vsrx": ports([], "ge-0/0/"), "vsrxng": ports(["fxp0"], "ge-0/0/"), "vwaas": ports([], "v1/"),
+    "vwlc": ports(["srvc-p", "mgmt-p"], "g0/0/", 2), "pulse": ports(["internal", "external", "mgmt"], "g0/0/", 3),
+    "vyos": ports([], "eth"), "xrv": ports(["MgmtEth0/0/CPU0/0"], "GigabitEthernet0/0/0/"),
+    "xrv9k": ports(["MgmtEth0/RP0/CPU0/0", "unused", "unused"], "GigabitEthernet0/0/0/"),
+}
+
+
 VRP_PLACEHOLDERS = {"LoopBack2147483647": "GE0/0/0", "NULL0": "unused"}
 
 
@@ -155,9 +185,16 @@ def iface_names(t):
     if names:
         out["iface_names"] = names
     fmt = str(t.get("eth_format") or "")
+    slotted = re.fullmatch(r"(.*?)\{(\d+)\}(.*?)\{(\d+)-(\d+)\}", fmt)
     m = re.fullmatch(r"(.*)\{(\d+)(?:-\d+)?\}", fmt)
-    if m and "{port" not in fmt:
-        prefix = re.sub(r"\{(\d+)(?:-\d+)?\}", r"\1", m.group(1))  # earlier fields are fixed slot numbers
+    if slotted and "{port" not in fmt:
+        # EVE-NG: "Gi{1}/{0-1}" counts the slot from 1 and wraps the port after 0..(1-1): Gi1/0, Gi2/0, ...
+        prefix, slot, sep, first, per = slotted.groups()
+        if re.fullmatch(r"[\w .:-]{0,24}", prefix) and int(per) > 0:
+            out.update(iface_prefix=prefix.replace(" ", ""), iface_start=int(first), iface_slot=int(slot),
+                       iface_per_slot=int(per), iface_sep=sep)
+    elif m and "{port" not in fmt:
+        prefix = m.group(1)
         if re.fullmatch(r"[\w/ .:-]{0,24}", prefix):
             out["iface_prefix"], out["iface_start"] = prefix.replace(" ", ""), int(m.group(2))
     return out
@@ -257,6 +294,7 @@ def main():
     catalog = {}
     for k in sorted(used.keys() | set(OVERRIDES)):
         entry = convert(k, templates[k]) if k in templates else {"label": k, "category": "other", "ram": 1024, "ifaces": 4}
+        entry.update(EVE_PORTS.get(k, {}))
         entry.update(OVERRIDES.get(k, {}))
         if not entry.get("icon"):
             entry.pop("icon", None)

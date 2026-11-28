@@ -42,6 +42,11 @@
     "base=utc"
    ],
    "icon": "lb",
+   "iface_names": [
+    "Mgmt"
+   ],
+   "iface_prefix": "E",
+   "iface_start": 1,
    "vendor": "a10"
   },
   "acs": {
@@ -57,6 +62,9 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [],
+   "iface_prefix": "G",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "alpine": {
@@ -124,6 +132,11 @@
    ],
    "icon": "wlc",
    "console": "vnc",
+   "iface_names": [
+    "unused"
+   ],
+   "iface_prefix": "G0/0/",
+   "iface_start": 0,
    "vendor": "aruba"
   },
   "arubacx": {
@@ -161,6 +174,9 @@
     "-smbios",
     "type=1,product=asa5520"
    ],
+   "iface_names": [],
+   "iface_prefix": "eth",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "asav": {
@@ -212,6 +228,11 @@
     "base=utc"
    ],
    "icon": "lb",
+   "iface_names": [
+    "mgmt"
+   ],
+   "iface_prefix": "1.",
+   "iface_start": 1,
    "vendor": "f5"
   },
   "brocadevadx": {
@@ -343,6 +364,11 @@
     "-smbios",
     "type=1,product=IPS-4240/4255,version=1.0,family=IPS-4240/4255"
    ],
+   "iface_names": [
+    "Mgmt0/0"
+   ],
+   "iface_prefix": "Gi0/",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "clearpass": {
@@ -359,6 +385,9 @@
     "base=utc"
    ],
    "console": "vnc",
+   "iface_names": [],
+   "iface_prefix": "eth",
+   "iface_start": 1,
    "vendor": "aruba"
   },
   "coeus": {
@@ -374,6 +403,11 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [
+    "M1"
+   ],
+   "iface_prefix": "P",
+   "iface_start": 1,
    "vendor": "cisco"
   },
   "cpsg": {
@@ -389,6 +423,9 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [],
+   "iface_prefix": "eth",
+   "iface_start": 0,
    "vendor": "checkpoint"
   },
   "cpsg2": {
@@ -435,6 +472,9 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [],
+   "iface_prefix": "GigabitEthernet",
+   "iface_start": 1,
    "vendor": "cisco"
   },
   "csr1000vng": {
@@ -452,6 +492,9 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [],
+   "iface_prefix": "GigabitEthernet",
+   "iface_start": 1,
    "vendor": "cisco"
   },
   "ctxsdw": {
@@ -668,7 +711,12 @@
     "Nehalem",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "iface_names": [
+    "Mgmt"
+   ],
+   "iface_prefix": "port",
+   "iface_start": 1
   },
   "firepower": {
    "label": "Cisco FirePower",
@@ -684,6 +732,11 @@
     "base=utc"
    ],
    "console": "vnc",
+   "iface_names": [
+    "Mgmt0/0"
+   ],
+   "iface_prefix": "Gi0/",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "firepower6": {
@@ -702,6 +755,11 @@
     "host"
    ],
    "console": "vnc",
+   "iface_names": [
+    "Mgmt0/0"
+   ],
+   "iface_prefix": "Gi0/",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "fortinet": {
@@ -717,6 +775,7 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [],
    "iface_prefix": "port",
    "iface_start": 1,
    "vendor": "fortinet"
@@ -743,8 +802,11 @@
    "ram": 1024,
    "ifaces": 4,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -762,8 +824,11 @@
    "ram": 1024,
    "ifaces": 4,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -781,8 +846,11 @@
    "ram": 1024,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -800,8 +868,11 @@
    "ram": 2048,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -819,8 +890,11 @@
    "ram": 1024,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -839,8 +913,11 @@
    "ram": 1024,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -859,8 +936,11 @@
    "ram": 2048,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -878,8 +958,11 @@
    "ram": 2048,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "Gi1/",
+   "iface_prefix": "Gi",
    "iface_start": 0,
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -897,8 +980,11 @@
    "ram": 2048,
    "ifaces": 8,
    "nic": "e1000",
-   "iface_prefix": "e0/",
+   "iface_prefix": "e",
    "iface_start": 0,
+   "iface_slot": 0,
+   "iface_per_slot": 99,
+   "iface_sep": "/",
    "extra": [
     "-machine",
     "pc",
@@ -913,7 +999,7 @@
    "ram": 4096,
    "ifaces": 2,
    "nic": "e1000",
-   "iface_prefix": "em",
+   "iface_prefix": "GigabitEthernet",
    "iface_start": 0,
    "extra": [
     "-machine",
@@ -922,6 +1008,10 @@
     "base=utc"
    ],
    "console": "vnc",
+   "iface_names": [],
+   "iface_slot": 1,
+   "iface_per_slot": 1,
+   "iface_sep": "/",
    "vendor": "hp"
   },
   "huaweiar1k": {
@@ -954,6 +1044,11 @@
     "pc"
    ],
    "console": "vnc",
+   "iface_names": [
+    "GE0/0/0"
+   ],
+   "iface_prefix": "GE1/0/",
+   "iface_start": 0,
    "vendor": "huawei"
   },
   "huaweiwaf5k": {
@@ -993,7 +1088,12 @@
    "extra": [
     "-machine",
     "pc"
-   ]
+   ],
+   "iface_names": [
+    "MGMT"
+   ],
+   "iface_prefix": "LAN",
+   "iface_start": 1
   },
   "ise": {
    "label": "Cisco ISE",
@@ -1011,6 +1111,9 @@
     "base=utc"
    ],
    "icon": "controller",
+   "iface_names": [],
+   "iface_prefix": "GigabitEthernet",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "isrv": {
@@ -1271,6 +1374,11 @@
     "base=utc"
    ],
    "icon": "lb",
+   "iface_names": [
+    "0/1"
+   ],
+   "iface_prefix": "1/",
+   "iface_start": 1,
    "vendor": "citrix"
   },
   "nsx": {
@@ -1304,6 +1412,11 @@
     "-machine",
     "pc"
    ],
+   "iface_names": [
+    "mgmt0"
+   ],
+   "iface_prefix": "Ethernet1/",
+   "iface_start": 1,
    "vendor": "cisco"
   },
   "openstack": {
@@ -1464,6 +1577,11 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [
+    "Mgmt"
+   ],
+   "iface_prefix": "Data",
+   "iface_start": 1,
    "vendor": "cisco"
   },
   "prime": {
@@ -1485,6 +1603,9 @@
    ],
    "icon": "controller",
    "console": "vnc",
+   "iface_names": [],
+   "iface_prefix": "GigabitEthernet",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "proxmox": {
@@ -1514,7 +1635,14 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "iface_names": [
+    "internal",
+    "external",
+    "mgmt"
+   ],
+   "iface_prefix": "g0/0/",
+   "iface_start": 3
   },
   "rg": {
    "label": "Ruijie vRoute",
@@ -1768,6 +1896,11 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [
+    "mgmt0"
+   ],
+   "iface_prefix": "Ethernet2/",
+   "iface_start": 1,
    "vendor": "cisco"
   },
   "trex": {
@@ -1886,6 +2019,11 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [
+    "Management1"
+   ],
+   "iface_prefix": "Ethernet",
+   "iface_start": 1,
    "vendor": "arista"
   },
   "versaana": {
@@ -1951,6 +2089,7 @@
     "-cpu",
     "host"
    ],
+   "iface_names": [],
    "iface_prefix": "Gi0/",
    "iface_start": 0,
    "vendor": "cisco"
@@ -1970,8 +2109,12 @@
     "-cpu",
     "host"
    ],
-   "iface_prefix": "Gi0/",
+   "iface_names": [],
+   "iface_prefix": "GigabitEthernet",
    "iface_start": 0,
+   "iface_slot": 0,
+   "iface_per_slot": 4,
+   "iface_sep": "/",
    "vendor": "cisco"
   },
   "vjunosevoefi": {
@@ -2032,6 +2175,12 @@
     "-machine",
     "pc"
    ],
+   "iface_names": [
+    "fxp0",
+    "int"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0,
    "vendor": "juniper"
   },
   "vmxvcp": {
@@ -2211,6 +2360,11 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [
+    "fxp0"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0,
    "vendor": "juniper"
   },
   "vtbond": {
@@ -2303,6 +2457,9 @@
     "-smbios",
     "type=1,manufacturer=Cisco Systems Inc.,product=KVM"
    ],
+   "iface_names": [],
+   "iface_prefix": "v1/",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "vwlc": {
@@ -2319,6 +2476,12 @@
     "base=utc"
    ],
    "icon": "wlc",
+   "iface_names": [
+    "srvc-p",
+    "mgmt-p"
+   ],
+   "iface_prefix": "g0/0/",
+   "iface_start": 2,
    "vendor": "cisco"
   },
   "vyos": {
@@ -2334,6 +2497,7 @@
     "-rtc",
     "base=utc"
    ],
+   "iface_names": [],
    "iface_prefix": "eth",
    "iface_start": 0
   },
@@ -2399,6 +2563,11 @@
     "-rtc",
     "base=utc,driftfix=slew"
    ],
+   "iface_names": [
+    "MgmtEth0/0/CPU0/0"
+   ],
+   "iface_prefix": "GigabitEthernet0/0/0/",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "xrv9k": {
@@ -2418,6 +2587,13 @@
     "-cpu",
     "host"
    ],
+   "iface_names": [
+    "MgmtEth0/RP0/CPU0/0",
+    "unused",
+    "unused"
+   ],
+   "iface_prefix": "GigabitEthernet0/0/0/",
+   "iface_start": 0,
    "vendor": "cisco"
   },
   "zabbix": {

@@ -804,14 +804,27 @@ function endPos(end) {
 }
 
 // QEMU images name their ports: management ports from iface_names, then iface_prefix + number
+// (or slot/port when iface_per_slot is set)
 // (MikroTik ether1.., FortiGate port1.., ASAv Management0/0 then Gi0/0..)
 function ifName(nodeId, i, short = false) {
   const n = state.lab.nodes[nodeId];
   const img = n?.image && state.tpl.qemu_images.find((m) => m.name === n.image);
   const named = img?.iface_names || [];
-  if (i < named.length) return short ? named[i].slice(0, 4) : named[i];
-  const prefix = img?.iface_prefix || "eth", num = i - named.length + (img?.iface_start || 0);
-  return short ? prefix[0] + num : prefix + num;
+  const prefix = img?.iface_prefix || "eth", start = img?.iface_start || 0, per = img?.iface_per_slot, j = i - named.length;
+  const name = i < named.length ? named[i]  // per-slot ports: vIOS-L2 Gi0/0..Gi0/3, Gi1/0..
+    : per ? `${prefix}${img.iface_slot + Math.floor(j / per)}${img.iface_sep}${j % per + start}` : prefix + (j + start);
+  return short ? shortIf(name) : name;
+}
+
+// cable labels keep the device's own port name, with the abbreviations the devices print themselves
+// (GigabitEthernet0/0 -> Gi0/0, Ethernet1/0/0 -> Eth1/0/0); short names such as ether1 or ge-0/0/0 stay as they are
+const IF_ABBR = [[/^HundredGig(abit)?E(thernet)?/i, "Hu"], [/^FortyGig(abit)?E(thernet)?/i, "Fo"],
+  [/^TwentyFiveGig(abit)?E(thernet)?/i, "Twe"], [/^TenGig(abit)?E(thernet)?/i, "Te"],
+  [/^GigabitEthernet/i, "Gi"], [/^FastEthernet/i, "Fa"], [/^Ethernet(?=\d)/i, "Eth"],
+  [/^Management/i, "Mgmt"], [/^Port-?channel/i, "Po"]];
+function shortIf(name) {
+  for (const [rx, abbr] of IF_ABBR) if (rx.test(name)) return name.replace(rx, abbr);
+  return name;
 }
 
 function endName(end) {
@@ -888,7 +901,7 @@ function render() {
     // interface names sit near each end, like annotations on a drawing
     const lab1 = (p, q, end) => {
       if (!end.node) return;
-      const d = Math.hypot(q.x - p.x, q.y - p.y) || 1, k = Math.min(60, d * 0.4) / d;
+      const d = Math.hypot(q.x - p.x, q.y - p.y) || 1, k = Math.min(66, d * 0.4) / d;
       const t = svg("text", { x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k + 3, "text-anchor": "middle" });
       t.textContent = ifName(end.node, end.iface, true);
       g.append(t);

@@ -47,7 +47,8 @@ TEMPLATES = {
 # Known QEMU appliances: the devices ishare2 has images for, with settings from their EVE-NG/PNETLab
 # templates (qemu_catalog.json, made by build_catalog.py). An image folder data/images/qemu/<key>-<version>/
 # (e.g. vios-15.9.3, huaweiar1k-5.170) picks up these defaults; its netlab.json overrides them.
-# iface_names name the first ports (management), the rest are iface_prefix + number.
+# iface_names name the first ports (management), the rest are iface_prefix + number, or with
+# iface_per_slot: iface_prefix + slot + iface_sep + port (slots counted from iface_slot).
 _catalog = json.loads((BASE / "qemu_catalog.json").read_text())
 QEMU_CATALOG = _catalog["devices"]
 CATALOG_ALIASES = _catalog["aliases"]  # other folder prefixes for a device, e.g. iosv -> vios, NetLab 1.x names
