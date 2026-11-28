@@ -175,6 +175,9 @@ image tampil abu-abu; klik untuk download dari ishare2 atau upload sendiri.
 - Network card juga mengikuti EVE-NG: template yang tidak menyebut `qemu_nic` memakai e1000 (NX-OSv 9K, vEOS,
   CSR1000v, ASAv, vSRX, Palo Alto, Windows, dan lainnya). Kartu virtio dijalankan dengan `ctrl_vlan=off`, jadi
   QEMU tidak membuang frame VLAN yang tidak didaftarkan guest. Trunk 802.1Q meneruskan semua VLAN seperti kabel.
+- Node baru diberi nama sesuai perangkatnya: `CE12800-1`, `vIOS-L2-1`, `NE40E-1`, `NXOSv9K-1`, `MikroTik-1`,
+  `vMX-VCP-1` + `vMX-VFP-1`, `FRR-1`, `PC-1`. Image upload di luar katalog memakai labelnya tanpa nama vendor
+  (label "Huawei NE40" → `NE40-1`). Nama tetap bisa diganti lewat menu **Rename**.
 - Nama port mengikuti nama di VM, sama seperti EVE-NG: vIOS-L2 `Gi0/0`–`Gi0/3` lalu `Gi1/0`, NX-OSv 9K `mgmt0` lalu
   `Ethernet1/1`, vEOS `Management1` lalu `Ethernet1`, CSR1000v `GigabitEthernet1`, XRv9k `MgmtEth0/RP0/CPU0/0` +
   2 port `unused` lalu `GigabitEthernet0/0/0/0`, vSRX 3.0 `fxp0` lalu `ge-0/0/0`. Label di kabel memakai singkatan

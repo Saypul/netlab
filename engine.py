@@ -36,9 +36,9 @@ FRR_DAEMONS = ["zebra", "staticd", "bgpd", "ospfd", "ospf6d", "ripd", "ripngd",
                "isisd", "eigrpd", "bfdd"]
 
 TEMPLATES = {
-    "frr": {"label": "Router (FRR)", "kind": "docker", "image": FRR_IMAGE,
+    "frr": {"label": "Router (FRR)", "short": "FRR", "kind": "docker", "image": FRR_IMAGE,
             "icon": "router", "category": "router", "ifaces": 4, "ram": 160, "consoles": ["vtysh", "bash"]},
-    "linux": {"label": "PC (Alpine)", "kind": "docker", "image": "alpine:3.20",
+    "linux": {"label": "PC (Alpine)", "short": "PC", "kind": "docker", "image": "alpine:3.20",
               "icon": "pc", "category": "host", "ifaces": 1, "ram": 64, "consoles": ["sh"]},
     "qemu": {"label": "QEMU VM", "kind": "qemu", "icon": "server", "category": "other", "ifaces": 4,
              "ram": 1024, "cpu": 1, "consoles": ["serial"]},
@@ -53,7 +53,16 @@ _catalog = json.loads((BASE / "qemu_catalog.json").read_text())
 QEMU_CATALOG = _catalog["devices"]
 CATALOG_ALIASES = _catalog["aliases"]  # other folder prefixes for a device, e.g. iosv -> vios, NetLab 1.x names
 ADMIN = "admin"  # sees and manages every user's labs
-NAME_PREFIX = {"router": "R", "switch": "SW", "firewall": "FW", "host": "PC", "other": "VM"}
+# new nodes are named after the device (CE12800-1, vIOS-L2-1, FRR-1): the catalog's "short", else the
+# label without the vendor and notes in brackets
+VENDOR_RX = re.compile(r"^(Cisco|Huawei|Juniper|Arista|Fortinet|Palo Alto|Check ?Point|H3C|Nokia|F5|VMware|"
+                       r"Microsoft|MikroTik|Aruba|HPE?|Citrix|Sophos|SonicWall|Ruijie|Dell|Radware|Brocade|"
+                       r"Versa|Silver Peak|HillStone|Apple|Pixia|Viptela)\s+", re.I)
+
+
+def short_name(label):
+    s = re.sub(r"[^A-Za-z0-9-]", "", VENDOR_RX.sub("", re.sub(r"\(.*?\)", "", label).strip()))
+    return s[:16] or "VM"
 RAM_RESERVE_MB = int(os.environ.get("NETLAB_RAM_RESERVE_MB", 256))
 
 # Clouds. "nat": one shared host bridge with a gateway IP, DHCP and masquerade out of the
@@ -228,9 +237,12 @@ def image_meta(name):
            "cpu": 1, "ram": TEMPLATES["qemu"]["ram"], "ifaces": TEMPLATES["qemu"]["ifaces"]}
     out.update(base)
     out["label"] = f"{base['label']} {version}".strip() if base else name
+    out["short"] = base.get("short") or short_name(base.get("label", ""))
     if "huawei" in (name + out["label"]).lower():
         out["backspace"] = "ctrl-h"  # VRP serial console erases with ^H, not DEL
     out.update(meta)
+    if not base and "label" in meta and "short" not in meta:  # uploaded image outside the catalog
+        out["short"] = short_name(meta["label"])
     return out
 
 
@@ -427,7 +439,7 @@ def add_node(lab_id, spec):
             defaults = image_meta(image)
         nid = _next_id(lab)
         node = {"id": nid, "template": tpl_key,
-                "name": spec.get("name") or _unique_name(lab, NAME_PREFIX.get(defaults["category"], "VM")),
+                "name": spec.get("name") or _unique_name(lab, defaults.get("short", "VM") + "-"),
                 "x": int(spec.get("x", 100)), "y": int(spec.get("y", 100)),
                 "ifaces": int(spec.get("ifaces", defaults["ifaces"])),
                 "ram": int(spec.get("ram", defaults["ram"]))}
@@ -585,7 +597,7 @@ def pair_node(lab_id, node_id):
             v = img[len(_catalog_prefix(img) or ""):]
             return len(os.path.commonprefix([v, version]))
         peer = add_node(lab_id, {"template": "qemu", "image": max(images, key=shared),
-                                 "name": f"{node['name']}-{pair['label']}", "x": node["x"] + 140, "y": node["y"]})
+                                 "x": node["x"] + 140, "y": node["y"]})
     link = add_link(lab_id, {"a": {"node": node_id, "iface": pair["iface"]},
                              "b": {"node": peer["id"], "iface": pair["peer_iface"]}})
     return {"peer": peer["id"], "peer_name": peer["name"], "added": added, "link": link["id"]}

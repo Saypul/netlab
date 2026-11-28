@@ -141,6 +141,28 @@ def load_yaml(text):
     return t if isinstance(t, dict) and t.get("type") == "qemu" else None
 
 
+# short names for new nodes (CE12800-1, vMX-VCP-1) where the label minus its vendor reads badly;
+# the rest get engine.short_name(label)
+SHORT = {
+    "6wind": "6WIND", "a10": "vThunder", "alpine": "Alpine", "android": "Android", "apstra": "Apstra", "aruba": "ArubaMC",
+    "arubacx": "ArubaCX", "barracuda": "Barracuda", "bigip": "BIG-IP", "c9800cl": "C9800", "catalyst8000v": "C8000v",
+    "cda": "CDA", "ce12800": "CE12800", "ce6800": "CE6800", "coeus": "WSA", "cpsg": "CheckPoint",
+    "cpsg2": "CheckPoint", "cpsms": "CP-SMS", "ctxsdw": "SDWAN", "ctxsdwc": "SDWAN-Mgr", "cumulus": "Cumulus",
+    "cx": "CX", "cyberoam": "Cyberoam", "danos": "DANOS", "dcnm": "DCNM", "dellos10": "OS10",
+    "dockerserver": "Docker", "extremexos": "EXOS", "fortinet": "FortiGate", "infoblox": "Infoblox",
+    "jspace": "JunosSpace", "juniper": "vEVO", "junipervrr": "vRR", "kerio": "Kerio", "macos_simple_kvm": "macOS",
+    "mikrotik": "MikroTik", "ne40e": "NE40E", "ne5000e": "NE5000E", "ne9000": "NE9000", "nxosv9k": "NXOSv9K",
+    "paloalto": "PaloAlto", "phoebe": "ESA", "prime": "Prime", "pulse": "Pulse", "rg": "Ruijie",
+    "silveredge": "SP-Edge", "silverorch": "SP-Orch", "sonicwall": "SonicWall", "sophosutm": "SophosUTM",
+    "sophosxg": "SophosXG", "timos": "VSR", "timos-ng": "VSR", "timoscpm-ng": "VSR-CPM", "timosiom-ng": "VSR-IOM",
+    "titanium": "NXOSv", "veloedge": "VeloEdge", "velogw": "VeloGW", "veloorch": "VeloOrch",
+    "versaana": "VersaAna", "versadir": "VersaDir", "vjunosevoefi": "vJunosEvo", "vjunosrouter": "vJunosR",
+    "vjunosswitch": "vJunosSW", "vmxvcp": "vMX-VCP", "vmxvfp": "vMX-VFP", "vqfxpfe": "vQFX-PFE",
+    "vqfxre": "vQFX-RE", "vsrx30": "vSRX", "vsrxng": "vSRX", "vtbond": "vBond", "vtedge": "vEdge",
+    "vtmgmt": "vManage", "vtsmart": "vSmart", "win": "Windows", "win10": "Win10", "winserver": "WinServer",
+}
+
+
 def ports(names, prefix, start=0, **slots):
     return {"iface_names": names, "iface_prefix": prefix, "iface_start": start,
             **{f"iface_{k}": v for k, v in slots.items()}}
@@ -296,6 +318,8 @@ def main():
         entry = convert(k, templates[k]) if k in templates else {"label": k, "category": "other", "ram": 1024, "ifaces": 4}
         entry.update(EVE_PORTS.get(k, {}))
         entry.update(OVERRIDES.get(k, {}))
+        if k in SHORT:
+            entry["short"] = SHORT[k]
         if not entry.get("icon"):
             entry.pop("icon", None)
         vendor = next((v for v, rx in VENDORS if re.search(rx, k)), None)

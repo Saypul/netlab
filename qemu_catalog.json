@@ -26,7 +26,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "short": "6WIND"
   },
   "a10": {
    "label": "A10 vThunder",
@@ -47,7 +48,8 @@
    ],
    "iface_prefix": "E",
    "iface_start": 1,
-   "vendor": "a10"
+   "vendor": "a10",
+   "short": "vThunder"
   },
   "acs": {
    "label": "Cisco ACS",
@@ -71,7 +73,8 @@
    "label": "Alpine Linux",
    "category": "host",
    "ram": 1024,
-   "ifaces": 4
+   "ifaces": 4,
+   "short": "Alpine"
   },
   "alteon": {
    "label": "Radware AlteonVA",
@@ -99,7 +102,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "short": "Android"
   },
   "apstra": {
    "label": "Apstra AOS/ZTP",
@@ -113,6 +117,7 @@
     "pc"
    ],
    "icon": "controller",
+   "short": "Apstra",
    "vendor": "juniper"
   },
   "aruba": {
@@ -137,6 +142,7 @@
    ],
    "iface_prefix": "G0/0/",
    "iface_start": 0,
+   "short": "ArubaMC",
    "vendor": "aruba"
   },
   "arubacx": {
@@ -157,6 +163,7 @@
     "-rtc",
     "base=utc"
    ],
+   "short": "ArubaCX",
    "vendor": "aruba"
   },
   "asa": {
@@ -212,7 +219,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "short": "Barracuda"
   },
   "bigip": {
    "label": "F5 BIG-IP LTM VE",
@@ -233,6 +241,7 @@
    ],
    "iface_prefix": "1.",
    "iface_start": 1,
+   "short": "BIG-IP",
    "vendor": "f5"
   },
   "brocadevadx": {
@@ -268,6 +277,7 @@
     "base=utc"
    ],
    "icon": "wlc",
+   "short": "C9800",
    "vendor": "cisco"
   },
   "catalyst8000v": {
@@ -287,6 +297,7 @@
    ],
    "iface_prefix": "Gi",
    "iface_start": 1,
+   "short": "C8000v",
    "vendor": "cisco"
   },
   "cda": {
@@ -301,6 +312,7 @@
     "pc"
    ],
    "console": "vnc",
+   "short": "CDA",
    "vendor": "cisco"
   },
   "ce12800": {
@@ -324,6 +336,7 @@
     "-cpu",
     "host"
    ],
+   "short": "CE12800",
    "vendor": "huawei"
   },
   "ce6800": {
@@ -347,6 +360,7 @@
     "-cpu",
     "host"
    ],
+   "short": "CE6800",
    "vendor": "huawei"
   },
   "cips": {
@@ -408,6 +422,7 @@
    ],
    "iface_prefix": "P",
    "iface_start": 1,
+   "short": "WSA",
    "vendor": "cisco"
   },
   "cpsg": {
@@ -426,6 +441,7 @@
    "iface_names": [],
    "iface_prefix": "eth",
    "iface_start": 0,
+   "short": "CheckPoint",
    "vendor": "checkpoint"
   },
   "cpsg2": {
@@ -441,6 +457,7 @@
     "-rtc",
     "base=2022-12-31"
    ],
+   "short": "CheckPoint",
    "vendor": "checkpoint"
   },
   "cpsms": {
@@ -457,6 +474,7 @@
     "base=2022-12-31"
    ],
    "icon": "controller",
+   "short": "CP-SMS",
    "vendor": "checkpoint"
   },
   "csr1000v": {
@@ -517,6 +535,7 @@
     "-rtc",
     "base=utc"
    ],
+   "short": "SDWAN",
    "vendor": "citrix"
   },
   "ctxsdwc": {
@@ -535,6 +554,7 @@
     "base=utc"
    ],
    "icon": "controller",
+   "short": "SDWAN-Mgr",
    "vendor": "citrix"
   },
   "cucm": {
@@ -572,7 +592,8 @@
     "eth0"
    ],
    "iface_prefix": "swp",
-   "iface_start": 1
+   "iface_start": 1,
+   "short": "Cumulus"
   },
   "cx": {
    "label": "Huawei CloudExchange",
@@ -595,6 +616,7 @@
     "-cpu",
     "host"
    ],
+   "short": "CX",
    "vendor": "huawei"
   },
   "cyberoam": {
@@ -608,7 +630,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "short": "Cyberoam"
   },
   "danos": {
    "label": "DANOS vRouter",
@@ -624,7 +647,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "short": "DANOS"
   },
   "dcnm": {
    "label": "Cisco Data Center Network Manager",
@@ -644,6 +668,7 @@
    ],
    "icon": "controller",
    "console": "vnc",
+   "short": "DCNM",
    "vendor": "cisco"
   },
   "dellos10": {
@@ -661,7 +686,8 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "short": "OS10"
   },
   "dockerserver": {
    "label": "Docker Server",
@@ -676,7 +702,8 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "short": "Docker"
   },
   "esxi": {
    "label": "VMWare ESXi",
@@ -716,7 +743,8 @@
     "Mgmt"
    ],
    "iface_prefix": "port",
-   "iface_start": 1
+   "iface_start": 1,
+   "short": "EXOS"
   },
   "firepower": {
    "label": "Cisco FirePower",
@@ -778,6 +806,7 @@
    "iface_names": [],
    "iface_prefix": "port",
    "iface_start": 1,
+   "short": "FortiGate",
    "vendor": "fortinet"
   },
   "freenas": {
@@ -1093,7 +1122,8 @@
     "MGMT"
    ],
    "iface_prefix": "LAN",
-   "iface_start": 1
+   "iface_start": 1,
+   "short": "Infoblox"
   },
   "ise": {
    "label": "Cisco ISE",
@@ -1148,6 +1178,7 @@
    ],
    "icon": "controller",
    "console": "vnc",
+   "short": "JunosSpace",
    "vendor": "juniper"
   },
   "juniper": {
@@ -1178,6 +1209,7 @@
     "-cpu",
     "qemu64"
    ],
+   "short": "vEVO",
    "vendor": "juniper"
   },
   "junipervrr": {
@@ -1191,6 +1223,7 @@
     "-machine",
     "pc"
    ],
+   "short": "vRR",
    "vendor": "juniper"
   },
   "kali": {
@@ -1222,7 +1255,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "short": "Kerio"
   },
   "linux": {
    "label": "Linux",
@@ -1254,7 +1288,8 @@
     "-smbios",
     "type=2"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "short": "macOS"
   },
   "mikrotik": {
    "label": "MikroTik CHR",
@@ -1273,6 +1308,7 @@
    "iface_prefix": "ether",
    "iface_start": 1,
    "iface_names": [],
+   "short": "MikroTik",
    "vendor": "mikrotik"
   },
   "nagios": {
@@ -1312,6 +1348,7 @@
     "-cpu",
     "host"
    ],
+   "short": "NE40E",
    "vendor": "huawei"
   },
   "ne5000e": {
@@ -1335,6 +1372,7 @@
     "-cpu",
     "host"
    ],
+   "short": "NE5000E",
    "vendor": "huawei"
   },
   "ne9000": {
@@ -1358,6 +1396,7 @@
     "-cpu",
     "host"
    ],
+   "short": "NE9000",
    "vendor": "huawei"
   },
   "nsvpx": {
@@ -1417,6 +1456,7 @@
    ],
    "iface_prefix": "Ethernet1/",
    "iface_start": 1,
+   "short": "NXOSv9K",
    "vendor": "cisco"
   },
   "openstack": {
@@ -1510,6 +1550,7 @@
    ],
    "iface_prefix": "ethernet1/",
    "iface_start": 1,
+   "short": "PaloAlto",
    "vendor": "paloalto"
   },
   "panabit": {
@@ -1582,6 +1623,7 @@
    ],
    "iface_prefix": "Data",
    "iface_start": 1,
+   "short": "ESA",
    "vendor": "cisco"
   },
   "prime": {
@@ -1606,6 +1648,7 @@
    "iface_names": [],
    "iface_prefix": "GigabitEthernet",
    "iface_start": 0,
+   "short": "Prime",
    "vendor": "cisco"
   },
   "proxmox": {
@@ -1642,7 +1685,8 @@
     "mgmt"
    ],
    "iface_prefix": "g0/0/",
-   "iface_start": 3
+   "iface_start": 3,
+   "short": "Pulse"
   },
   "rg": {
    "label": "Ruijie vRoute",
@@ -1663,7 +1707,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "short": "Ruijie"
   },
   "riverbed": {
    "label": "Riverbed",
@@ -1703,7 +1748,8 @@
    "extra": [
     "-machine",
     "pc"
-   ]
+   ],
+   "short": "SP-Edge"
   },
   "silverorch": {
    "label": "Silver Peak Unity Orchestrator",
@@ -1717,7 +1763,8 @@
     "pc"
    ],
    "icon": "controller",
-   "console": "vnc"
+   "console": "vnc",
+   "short": "SP-Orch"
   },
   "sonicwall": {
    "label": "SonicWall FW",
@@ -1737,6 +1784,7 @@
     "host"
    ],
    "console": "vnc",
+   "short": "SonicWall",
    "vendor": "sonicwall"
   },
   "sophosutm": {
@@ -1753,6 +1801,7 @@
     "pc"
    ],
    "console": "vnc",
+   "short": "SophosUTM",
    "vendor": "sophos"
   },
   "sophosxg": {
@@ -1779,6 +1828,7 @@
     "pc"
    ],
    "console": "vnc",
+   "short": "SophosXG",
    "vendor": "sophos"
   },
   "stealth": {
@@ -1829,6 +1879,7 @@
     "-rtc",
     "base=utc"
    ],
+   "short": "VSR",
    "vendor": "nokia"
   },
   "timos-ng": {
@@ -1851,6 +1902,7 @@
     "-cpu",
     "host"
    ],
+   "short": "VSR",
    "vendor": "nokia"
   },
   "timoscpm-ng": {
@@ -1866,6 +1918,7 @@
     "-rtc",
     "base=utc"
    ],
+   "short": "VSR-CPM",
    "vendor": "nokia"
   },
   "timosiom-ng": {
@@ -1881,6 +1934,7 @@
     "-rtc",
     "base=utc"
    ],
+   "short": "VSR-IOM",
    "vendor": "nokia"
   },
   "titanium": {
@@ -1901,6 +1955,7 @@
    ],
    "iface_prefix": "Ethernet2/",
    "iface_start": 1,
+   "short": "NXOSv",
    "vendor": "cisco"
   },
   "trex": {
@@ -1966,6 +2021,7 @@
     "-cpu",
     "host"
    ],
+   "short": "VeloEdge",
    "vendor": "vmware"
   },
   "velogw": {
@@ -1985,6 +2041,7 @@
     "-cpu",
     "host"
    ],
+   "short": "VeloGW",
    "vendor": "vmware"
   },
   "veloorch": {
@@ -2004,6 +2061,7 @@
     "host"
    ],
    "icon": "controller",
+   "short": "VeloOrch",
    "vendor": "vmware"
   },
   "veos": {
@@ -2040,6 +2098,7 @@
     "host"
    ],
    "icon": "controller",
+   "short": "VersaAna",
    "vendor": "versa"
   },
   "versadir": {
@@ -2057,6 +2116,7 @@
    ],
    "icon": "controller",
    "console": "vnc",
+   "short": "VersaDir",
    "vendor": "versa"
   },
   "versafvnf": {
@@ -2128,6 +2188,7 @@
    ],
    "iface_prefix": "et-0/0/",
    "iface_start": 0,
+   "short": "vJunosEvo",
    "vendor": "juniper"
   },
   "vjunosrouter": {
@@ -2145,6 +2206,7 @@
     "-smbios",
     "type=1,product=VM-VMX,family=lab"
    ],
+   "short": "vJunosR",
    "vendor": "juniper"
   },
   "vjunosswitch": {
@@ -2162,6 +2224,7 @@
     "-smbios",
     "type=1,product=VM-VEX,family=lab"
    ],
+   "short": "vJunosSW",
    "vendor": "juniper"
   },
   "vmx": {
@@ -2206,6 +2269,7 @@
     "peer_iface": 1,
     "label": "VFP"
    },
+   "short": "vMX-VCP",
    "vendor": "juniper"
   },
   "vmxvfp": {
@@ -2233,6 +2297,7 @@
     "peer_iface": 1,
     "label": "VCP"
    },
+   "short": "vMX-VFP",
    "vendor": "juniper"
   },
   "vnam": {
@@ -2273,6 +2338,7 @@
     "peer_iface": 1,
     "label": "RE"
    },
+   "short": "vQFX-PFE",
    "vendor": "juniper"
   },
   "vqfxre": {
@@ -2301,6 +2367,7 @@
     "peer_iface": 1,
     "label": "PFE"
    },
+   "short": "vQFX-RE",
    "vendor": "juniper"
   },
   "vsrx": {
@@ -2343,6 +2410,7 @@
     "-rtc",
     "base=utc"
    ],
+   "short": "vSRX",
    "vendor": "juniper"
   },
   "vsrxng": {
@@ -2365,6 +2433,7 @@
    ],
    "iface_prefix": "ge-0/0/",
    "iface_start": 0,
+   "short": "vSRX",
    "vendor": "juniper"
   },
   "vtbond": {
@@ -2386,6 +2455,7 @@
     "host"
    ],
    "icon": "controller",
+   "short": "vBond",
    "vendor": "cisco"
   },
   "vtedge": {
@@ -2406,6 +2476,7 @@
     "-cpu",
     "host"
    ],
+   "short": "vEdge",
    "vendor": "cisco"
   },
   "vtmgmt": {
@@ -2424,6 +2495,7 @@
     "host"
    ],
    "icon": "controller",
+   "short": "vManage",
    "vendor": "cisco"
   },
   "vtsmart": {
@@ -2442,6 +2514,7 @@
     "host"
    ],
    "icon": "controller",
+   "short": "vSmart",
    "vendor": "cisco"
   },
   "vwaas": {
@@ -2516,6 +2589,7 @@
    ],
    "console": "vnc",
    "disk_if": "ide",
+   "short": "Windows",
    "vendor": "microsoft"
   },
   "win10": {
@@ -2532,6 +2606,7 @@
     "host,+fsgsbase"
    ],
    "console": "vnc",
+   "short": "Win10",
    "vendor": "microsoft"
   },
   "winserver": {
@@ -2548,6 +2623,7 @@
     "qemu64,+fsgsbase"
    ],
    "console": "vnc",
+   "short": "WinServer",
    "vendor": "microsoft"
   },
   "xrv": {
