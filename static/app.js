@@ -357,6 +357,41 @@ async function manageImages(key) {
   const device = el("select", {}, ...state.tpl.qemu_catalog.map((c) => opt(c.key, `${c.label} (${GROUPS.find((g) => g[0] === c.category)?.[1] || c.category})`)),
     opt("", "Other (custom image)"));
   device.value = key ?? "mikrotik";
+
+  // images on ishare2 (labhub.eu.org) for the chosen device, downloaded by the server itself
+  const search = el("input", { type: "search", placeholder: "Search all ishare2 images, for example csr1000v" });
+  const found = el("div", { class: "ishare" });
+  let seq = 0, searchTimer;
+  async function loadIshare() {
+    const n = ++seq, q = search.value.trim();
+    const query = q ? "q=" + encodeURIComponent(q) : device.value ? "key=" + encodeURIComponent(device.value) : "";
+    const note = (text) => found.replaceChildren(el("p", { class: "note", text }));
+    if (!query) return note("Type a name above to search ishare2.");
+    note("Loading the ishare2 image list…");
+    let r;
+    try { r = await api("GET", "/ishare2?" + query); } catch (e) { if (n === seq) note("The ishare2 image list is unavailable: " + e.message); return; }
+    if (n !== seq) return;
+    const busy = r.job.state === "running";
+    const rows = r.images.map((m) => {
+      const b = el("button", { type: "button", text: m.installed ? "Installed" : "Download",
+        disabled: m.installed || !m.installable || busy,
+        title: m.installed ? `Already on the server as ${m.target}` : busy ? `${r.job.source} is downloading` : `Saved as ${m.target}` });
+      b.onclick = async () => {
+        b.disabled = true;
+        try { await api("POST", `/ishare2/${m.id}`); } catch { b.disabled = false; return; }
+        $("#modalCancel").click();
+        watchDownload(true);
+      };
+      return el("tr", {}, el("td", {}, el("b", { text: m.name }),
+          el("div", { class: "note", text: m.installable ? m.files.join(", ") : "no disk image NetLab can use" })),
+        el("td", { class: "num", text: fmtSize(m.size) }), el("td", {}, b));
+    });
+    found.replaceChildren(rows.length ? el("table", { class: "imgs" }, ...rows)
+      : el("p", { class: "note", text: q ? `No ishare2 image matches "${q}".` : "ishare2 has no image for this device. Search by name above." }));
+    if (r.total > rows.length) found.append(el("p", { class: "note", text: `Showing ${rows.length} of ${r.total}. Type more of the name to narrow the list.` }));
+  }
+  search.oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(loadIshare, 300); };
+  search.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); loadIshare(); } };
   const version = el("input", { type: "text", placeholder: "for example 7.25" });
   const label = el("input", { type: "text", placeholder: "for example Arista vEOS" });
   const category = el("select", {}, ...GROUPS.filter(([c]) => c !== "cloud").map(([c, t]) => opt(c, t)));
@@ -380,7 +415,7 @@ async function manageImages(key) {
   };
   const custom = el("div", { class: "grid2" }, field("Name", label), field("Group", category), field("RAM (MB)", ram),
     field("Interfaces", ifaces), field("Network card", nic), field("Disk bus", diskIf));
-  function sync() { custom.hidden = device.value !== ""; }
+  function sync() { custom.hidden = device.value !== ""; if (!search.value.trim()) loadIshare(); }
   device.onchange = sync; sync(); isoBox.hidden = true;
 
   const rows = info.images.map((m) => {
@@ -397,9 +432,14 @@ async function manageImages(key) {
       el("td", { class: "note", text: m.used_by.length ? "in " + m.used_by.join(", ") : "not used" }), el("td", {}, del));
   });
   const body = el("div", { class: "images" },
-    el("h3", { text: "Upload" }),
-    el("p", { text: `Accepts .qcow2, .img, .raw, .vmdk, .vhd, .vhdx, .vdi and .iso. Disks that are not qcow2 are converted to qcow2. Unzip .zip downloads first. Device and version are filled in from the file name; check them before uploading. Server disk: ${fmtSize(info.free)} free, ${fmtSize(info.reserve)} kept in reserve.` }),
-    field("Disk file", file), el("div", { class: "grid2" }, field("Device", device), field("Version", version)), isoBox, custom,
+    field("Device", device),
+    el("p", { class: "note", text: `Server disk: ${fmtSize(info.free)} free, ${fmtSize(info.reserve)} kept in reserve.` }),
+    el("h3", { text: "Download from ishare2" }),
+    el("p", { text: "Images listed by ishare2 (github.com/pnetlabrepo/ishare2) for this device. The server downloads the image from labhub.eu.org, checks it and unpacks it; you can keep working meanwhile." }),
+    search, found,
+    el("h3", { text: "Upload your own file" }),
+    el("p", { text: "Accepts .qcow2, .img, .raw, .vmdk, .vhd, .vhdx, .vdi and .iso. Disks that are not qcow2 are converted to qcow2. Unzip .zip downloads first. Device and version are filled in from the file name; check them before uploading." }),
+    field("Disk file", file), field("Version", version), isoBox, custom,
     el("h3", { text: "Images on the server" }),
     rows.length ? el("table", { class: "imgs" }, ...rows) : el("p", { text: "No images yet." }));
   if (upload) file.disabled = true;
@@ -455,6 +495,31 @@ function startUpload(name, f, meta, diskGb) {
   text.textContent = `Uploading ${name}…`;
   box.hidden = false;
   xhr.send(f);
+}
+
+// follow the server's ishare2 download; announce the result only for a download this page watched
+let watchTimer = null, watching = false;
+async function watchDownload(started = false) {
+  clearTimeout(watchTimer);
+  watching ||= started;
+  let s;
+  try { s = await api("GET", "/ishare2/status"); } catch { watchTimer = setTimeout(watchDownload, 5000); return; }
+  const box = $("#download"), bar = box.querySelector("progress"), text = box.querySelector("span");
+  if (s.state === "running") {
+    watching = true;
+    box.hidden = false;
+    bar.value = s.total ? s.done / s.total : 0;
+    text.textContent = s.step === "downloading" ? `Downloading ${s.source}: ${fmtSize(s.done)} of ${fmtSize(s.total)}`
+      : `${{ unpacking: "Unpacking", converting: "Converting" }[s.step] || "Checking"} ${s.source}…`;
+    watchTimer = setTimeout(watchDownload, 1500);
+    return;
+  }
+  box.hidden = true;
+  if (!watching) return;
+  watching = false;
+  if (s.state === "done") { toast(`${s.label || s.name} is ready. Drag it from the Device list onto the lab.`); await reloadTemplates(); }
+  else if (s.state === "failed") toast(`Download of ${s.source} failed: ${s.error}`);
+  else if (s.state === "cancelled") toast("Download cancelled.");
 }
 
 async function reloadTemplates() {
@@ -571,6 +636,7 @@ const actions = {
   showUpdate,
   manageImages() { manageImages(); },
   cancelUpload() { if (upload && confirm("Cancel the upload?")) upload.xhr.abort(); },
+  async cancelDownload() { if (confirm("Cancel the download?")) { await api("DELETE", "/ishare2/status"); watchDownload(); } },
   cancelMode() { setMode(null); },
   toggleConnect() { setMode(state.mode?.connect ? null : { connect: true, from: null }); },
 };
@@ -621,7 +687,7 @@ function devices() {
     if (have.has(c.key)) continue;
     const ram = c.ram >= 1024 ? `${+(c.ram / 1024).toFixed(1)} GB` : `${c.ram} MB`;
     out.push({ category: knownCategory(c.category), label: c.label, upload: c.key, missing: {
-      sub: `no image · ${ram} RAM`, title: `No image yet. Needs ${ram} RAM. Click to upload one.` } });
+      sub: `no image · ${ram} RAM · download`, title: `No image yet. Needs ${ram} RAM. Click to download one from ishare2 or upload your own.` } });
   }
   return out;
 }
@@ -1469,5 +1535,6 @@ async function poll() {
   renderAI();
   checkUpdate();
   setInterval(checkUpdate, 6 * 3600 * 1000);
+  watchDownload();
   poll();
 })();

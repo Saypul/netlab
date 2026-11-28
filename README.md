@@ -102,7 +102,23 @@ Membuat file `.ova` (di server Linux dengan KVM, sekitar 20 menit, perlu ~10 GB 
 
     apt install qemu-system-x86 qemu-utils
 
-**Upload dari browser:** klik **Upload VM image** di atas daftar Device. Bisa juga dengan mengklik perangkat
+**Download dari ishare2:** klik **Download / upload VM image** di atas daftar Device, atau klik perangkat abu-abu
+("no image"). Bagian **Download from ishare2** menampilkan image dari daftar
+[ishare2](https://github.com/pnetlabrepo/ishare2) (sekarang dilanjutkan di `ishare2-org/ishare2-cli`) untuk perangkat
+yang dipilih; kolom pencarian mencari di semua ~460 image QEMU ishare2. Klik **Download**, maka server sendiri
+yang mengunduh dari labhub.eu.org (cadangan: drive.labhub.eu.org), jadi browser boleh ditutup.
+- Progres tampil di panel Device dan bisa dibatalkan. Hanya satu download yang berjalan dalam satu waktu.
+- Ukuran dan MD5 setiap file dicek. Archive `.tgz`/`.tar`/`.zip` dibongkar, hanya disk `.qcow2` dan `.iso` yang diambil;
+  file lain (template `.yml`, skrip, catatan) diabaikan dan tidak pernah dijalankan. Disk raw yang bernama `.qcow2`
+  (umum di image EVE-NG) otomatis dikonversi ke qcow2.
+- Image yang cocok dengan katalog disimpan sebagai `<kunci>-<versi>`, misalnya `mikrotik-7.17` atau
+  `vios-159-3-m6`, sehingga setelan katalog ikut terpakai. Image lain disimpan dengan namanya di ishare2 dan
+  grupnya ditebak dari nama (misalnya `csr1000v` → Router); RAM per node bisa diubah di panel node.
+- Daftar image (`labhub.json` dari rilis `ishare2-org/mirrors`) disimpan di `data/ishare2-index.json` dan
+  diperbarui sehari sekali. Sumber lain bisa diatur dengan `NETLAB_ISHARE2_RELEASE`.
+- Image di ishare2 adalah unggahan komunitas; pastikan kamu berhak memakai image vendor yang diunduh.
+
+**Upload dari browser:** tetap ada di dialog yang sama, bagian **Upload your own file**. Bisa juga dengan mengklik perangkat
 abu-abu ("no image"), maka jenis perangkatnya langsung terpilih.
 - Pilih jenis perangkat, isi versinya, lalu pilih file disk. Image disimpan di `data/images/qemu/<kunci>-<versi>/`.
 - Untuk image di luar katalog, pilih **Other (custom image)** lalu isi nama, grup, RAM, jumlah interface,

@@ -51,7 +51,12 @@
 <main class="work">
   <aside class="palette">
     <h2>Device</h2>
-    <button class="wide-btn" data-act="manageImages">Upload VM image</button>
+    <button class="wide-btn" data-act="manageImages">Download / upload VM image</button>
+    <div class="upload" id="download" hidden>
+      <span></span>
+      <progress max="1" value="0"></progress>
+      <button data-act="cancelDownload">Cancel</button>
+    </div>
     <div class="upload" id="upload" hidden>
       <span></span>
       <progress max="1" value="0"></progress>

@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 import ai
 import auth as accounts
 import engine
+import ishare
 import updater
 
 STATIC = Path(__file__).resolve().parent / "static"
@@ -148,6 +149,26 @@ async def upload_image(name: str, request: Request, filename: str, meta: str = "
             return await asyncio.to_thread(engine.install_image, tmp, name, meta, filename, disk_gb)
         finally:
             tmp.unlink(missing_ok=True)
+
+
+@app.get("/api/ishare2", dependencies=[api])
+async def ishare2_list(key: str = "", q: str = ""):
+    return await asyncio.to_thread(ishare.search, key or None, q)
+
+
+@app.get("/api/ishare2/status", dependencies=[api])
+def ishare2_status():
+    return ishare.status()
+
+
+@app.post("/api/ishare2/{image_id}", dependencies=[api])
+async def ishare2_download(image_id: int):
+    return await asyncio.to_thread(ishare.start, image_id)
+
+
+@app.delete("/api/ishare2/status", dependencies=[api])
+def ishare2_cancel():
+    return ishare.cancel()
 
 
 @app.delete("/api/images/{name}", dependencies=[api])
