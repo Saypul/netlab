@@ -172,8 +172,14 @@ image tampil abu-abu; klik untuk download dari ishare2 atau upload sendiri.
   `iosv` → `vios`, `iosvl2` → `viosl2`.
 - Seperti EVE-NG, bus disk ditentukan dari nama file: `hda.qcow2` IDE, `virtioa.qcow2` virtio, `scsia.qcow2` SCSI;
   nama lain memakai `disk_if` dari katalog.
-- vMX dan vQFX terdiri dari dua VM (VCP + VFP, RE + PFE) yang harus kamu sambungkan sendiri. vJunos-router dan
-  vJunos-switch cukup satu VM.
+- vMX dan vQFX terdiri dari dua VM: VCP (control plane) + VFP (forwarding), RE + PFE. Saat VCP atau RE ditaruh
+  di lab, NetLab otomatis menambah VFP/PFE dari image dengan versi paling mirip dan menyambungkan port internalnya
+  (vMX: VCP `em1` ↔ VFP `int`; vQFX: RE `em1` ↔ PFE `em1`). Kalau di lab sudah ada VFP/PFE yang belum tersambung,
+  itu yang dipakai. Untuk node yang sudah ada, pakai menu **Connect VFP** / **Connect PFE**. Image VFP/PFE harus
+  sudah diunduh. Konfigurasi lewat console VCP/RE; port data ada di VFP (`ge-0/0/x`) dan RE (`xe-0/0/x`).
+  vJunos-router dan vJunos-switch cukup satu VM.
+- Ikon mengikuti jenis perangkat (router, switch, firewall, load balancer, wireless controller, hypervisor,
+  controller/management, PC, server), dengan strip warna vendor (Cisco, Juniper, Huawei, Fortinet, dan lainnya).
 - Perangkat bertanda **VNC** memakai console grafis di EVE-NG. NetLab baru punya console serial, jadi console-nya
   bisa kosong.
 - Setelan katalog adalah default dari template dan belum diuji per vendor; yang sudah dicoba boot di NetLab:

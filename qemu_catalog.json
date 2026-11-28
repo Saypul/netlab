@@ -40,7 +40,9 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "lb",
+   "vendor": "a10"
   },
   "acs": {
    "label": "Cisco ACS",
@@ -54,7 +56,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "alpine": {
    "label": "Alpine Linux",
@@ -74,7 +77,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "lb"
   },
   "android": {
    "label": "Android VM",
@@ -99,7 +103,9 @@
    "extra": [
     "-machine",
     "pc"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "juniper"
   },
   "aruba": {
    "label": "Aruba WiFi Controller",
@@ -116,7 +122,9 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "icon": "wlc",
+   "console": "vnc",
+   "vendor": "aruba"
   },
   "arubacx": {
    "label": "Aruba OS-CX Virtual Switch",
@@ -135,7 +143,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "aruba"
   },
   "asa": {
    "label": "Cisco ASA",
@@ -151,7 +160,8 @@
     "base=utc",
     "-smbios",
     "type=1,product=asa5520"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "asav": {
    "label": "Cisco ASAv",
@@ -172,7 +182,8 @@
     "Management0/0"
    ],
    "iface_prefix": "Gi0/",
-   "iface_start": 0
+   "iface_start": 0,
+   "vendor": "cisco"
   },
   "barracuda": {
    "label": "Barraccuda NGIPS",
@@ -199,7 +210,9 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "lb",
+   "vendor": "f5"
   },
   "brocadevadx": {
    "label": "Brocade vADX",
@@ -213,7 +226,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "lb"
   },
   "c9800cl": {
    "label": "Cisco C9800-CL WLC",
@@ -231,7 +245,9 @@
     "host",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "wlc",
+   "vendor": "cisco"
   },
   "catalyst8000v": {
    "label": "Cisco Catalyst 8000v",
@@ -249,7 +265,8 @@
     "base=utc"
    ],
    "iface_prefix": "Gi",
-   "iface_start": 1
+   "iface_start": 1,
+   "vendor": "cisco"
   },
   "cda": {
    "label": "Cisco Context Directory Agent",
@@ -262,7 +279,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "ce12800": {
    "label": "Huawei CloudEngine 12800",
@@ -284,7 +302,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "huawei"
   },
   "ce6800": {
    "label": "Huawei CloudEngine 6800",
@@ -306,7 +325,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "huawei"
   },
   "cips": {
    "label": "Cisco IPS",
@@ -322,7 +342,8 @@
     "base=utc",
     "-smbios",
     "type=1,product=IPS-4240/4255,version=1.0,family=IPS-4240/4255"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "clearpass": {
    "label": "Aruba ClearPass",
@@ -337,7 +358,8 @@
     "-rtc",
     "base=utc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "aruba"
   },
   "coeus": {
    "label": "Cisco Web Security Appliance (WSA)",
@@ -351,7 +373,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "cpsg": {
    "label": "CheckPoint Security Gateway VE",
@@ -365,7 +388,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "checkpoint"
   },
   "cpsg2": {
    "label": "Check Point R81.20 Security Gateway (CP-SG-2)",
@@ -379,7 +403,8 @@
     "pc",
     "-rtc",
     "base=2022-12-31"
-   ]
+   ],
+   "vendor": "checkpoint"
   },
   "cpsms": {
    "label": "Check Point R81.20 Security Management Server (CP-SMS)",
@@ -393,7 +418,9 @@
     "pc",
     "-rtc",
     "base=2022-12-31"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "checkpoint"
   },
   "csr1000v": {
    "label": "Cisco CSR 1000V",
@@ -407,7 +434,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "csr1000vng": {
    "label": "Cisco CSR 1000V (XE 16.x)",
@@ -423,7 +451,8 @@
     "host",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "ctxsdw": {
    "label": "Citrix SD-WAN",
@@ -444,7 +473,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "citrix"
   },
   "ctxsdwc": {
    "label": "Citrix SD-WAN vManage",
@@ -460,7 +490,9 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "citrix"
   },
   "cucm": {
    "label": "Cisco CUCM",
@@ -477,7 +509,8 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "cumulus": {
    "label": "Cumulus VX",
@@ -518,7 +551,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "huawei"
   },
   "cyberoam": {
    "label": "Cyberoam FW",
@@ -565,7 +599,9 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "dellos10": {
    "label": "Dell OS10 Virtualization",
@@ -614,7 +650,9 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "icon": "hypervisor",
+   "console": "vnc",
+   "vendor": "vmware"
   },
   "extremexos": {
    "label": "ExtremeXOS",
@@ -645,7 +683,8 @@
     "-rtc",
     "base=utc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "firepower6": {
    "label": "Cisco FirePower 6",
@@ -662,7 +701,8 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "fortinet": {
    "label": "Fortinet",
@@ -678,7 +718,8 @@
     "base=utc"
    ],
    "iface_prefix": "port",
-   "iface_start": 1
+   "iface_start": 1,
+   "vendor": "fortinet"
   },
   "freenas": {
    "label": "FreeNAS",
@@ -711,7 +752,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "h3c"
   },
   "h3cvbras2k": {
    "label": "H3C vBRAS2000",
@@ -729,7 +771,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "h3c"
   },
   "h3cvfw1k": {
    "label": "H3C vFW1000",
@@ -747,7 +790,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "h3c"
   },
   "h3cvfw2k": {
    "label": "H3C vFW2000",
@@ -765,7 +809,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "h3c"
   },
   "h3cvlb1k": {
    "label": "H3C vLB1000",
@@ -783,7 +828,9 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "lb",
+   "vendor": "h3c"
   },
   "h3cvlb2k": {
    "label": "H3C vLB2000",
@@ -801,7 +848,9 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "lb",
+   "vendor": "h3c"
   },
   "h3cvsr1k": {
    "label": "H3C vSR1000",
@@ -819,7 +868,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "h3c"
   },
   "h3cvsr2k": {
    "label": "H3C vSR2000",
@@ -837,7 +887,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "h3c"
   },
   "hillstone": {
    "label": "HillStone SG6000",
@@ -870,7 +921,8 @@
     "-rtc",
     "base=utc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "hp"
   },
   "huaweiar1k": {
    "label": "Huawei AR1000v",
@@ -887,7 +939,8 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "huawei"
   },
   "huaweiusg6kv": {
    "label": "Huawei USG6000v",
@@ -900,7 +953,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "huawei"
   },
   "huaweiwaf5k": {
    "label": "Huawei WAF5000v",
@@ -913,7 +967,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "huawei"
   },
   "ikuai": {
    "label": "iKuai",
@@ -954,7 +1009,9 @@
     "type=1,product=KVM",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "cisco"
   },
   "isrv": {
    "label": "Cisco ISRv",
@@ -972,7 +1029,8 @@
     "host",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "jspace": {
    "label": "Junos Space",
@@ -985,7 +1043,9 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "juniper"
   },
   "juniper": {
    "label": "Juniper vEVO Router",
@@ -1014,7 +1074,8 @@
     "type=1,manufacturer=Bochs,product=Bochs,serial=chassis_no=0:slot=0:type=1:assembly_id=0x0D20:platform=251:master=0:channelized=no",
     "-cpu",
     "qemu64"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "junipervrr": {
    "label": "Juniper RR",
@@ -1026,7 +1087,8 @@
    "extra": [
     "-machine",
     "pc"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "kali": {
    "label": "Kali",
@@ -1107,7 +1169,8 @@
    "disk_if": "ide",
    "iface_prefix": "ether",
    "iface_start": 1,
-   "iface_names": []
+   "iface_names": [],
+   "vendor": "mikrotik"
   },
   "nagios": {
    "label": "Nagios",
@@ -1122,6 +1185,7 @@
     "-cpu",
     "host"
    ],
+   "icon": "controller",
    "console": "vnc"
   },
   "ne40e": {
@@ -1144,7 +1208,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "huawei"
   },
   "ne5000e": {
    "label": "Huawei NetEngine 5000E",
@@ -1166,7 +1231,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "huawei"
   },
   "ne9000": {
    "label": "Huawei NetEngine 9000",
@@ -1188,7 +1254,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "huawei"
   },
   "nsvpx": {
    "label": "Citrix Netscaler",
@@ -1202,7 +1269,9 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "lb",
+   "vendor": "citrix"
   },
   "nsx": {
    "label": "VMWare NSX",
@@ -1220,7 +1289,9 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "vmware"
   },
   "nxosv9k": {
    "label": "Cisco NX-OSv 9K",
@@ -1232,7 +1303,8 @@
    "extra": [
     "-machine",
     "pc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "openstack": {
    "label": "Openstack",
@@ -1245,6 +1317,7 @@
     "-machine",
     "pc"
    ],
+   "icon": "hypervisor",
    "console": "vnc"
   },
   "openwrt": {
@@ -1323,7 +1396,8 @@
     "mgmt"
    ],
    "iface_prefix": "ethernet1/",
-   "iface_start": 1
+   "iface_start": 1,
+   "vendor": "paloalto"
   },
   "panabit": {
    "label": "Panabit",
@@ -1359,7 +1433,9 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "paloalto"
   },
   "pfsense": {
    "label": "pfSense",
@@ -1387,7 +1463,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "prime": {
    "label": "Cisco Prime Infra",
@@ -1406,7 +1483,9 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "proxmox": {
    "label": "Proxmox",
@@ -1421,6 +1500,7 @@
     "-cpu",
     "host"
    ],
+   "icon": "hypervisor",
    "console": "vnc"
   },
   "pulse": {
@@ -1482,7 +1562,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "controller"
   },
   "silveredge": {
    "label": "Silver Peak Unity Edge",
@@ -1507,6 +1588,7 @@
     "-machine",
     "pc"
    ],
+   "icon": "controller",
    "console": "vnc"
   },
   "sonicwall": {
@@ -1526,7 +1608,8 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "sonicwall"
   },
   "sophosutm": {
    "label": "Sophos UTM",
@@ -1541,7 +1624,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "sophos"
   },
   "sophosxg": {
    "label": "Sophos XG",
@@ -1566,7 +1650,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "sophos"
   },
   "stealth": {
    "label": "Cisco StealthWatch",
@@ -1579,7 +1664,9 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "sterra": {
    "label": "S-Terra",
@@ -1613,7 +1700,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "nokia"
   },
   "timos-ng": {
    "label": "Nokia 7750 VSR NG",
@@ -1634,7 +1722,8 @@
     "base=utc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "nokia"
   },
   "timoscpm-ng": {
    "label": "Nokia 7750 CPM NG",
@@ -1648,7 +1737,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "nokia"
   },
   "timosiom-ng": {
    "label": "Nokia 7750 IOM NG",
@@ -1662,7 +1752,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "nokia"
   },
   "titanium": {
    "label": "Cisco NX-OSv (Titanium)",
@@ -1676,7 +1767,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "trex": {
    "label": "Cisco TRex",
@@ -1690,7 +1782,8 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "ucspe": {
    "label": "Cisco UCS-PE",
@@ -1703,7 +1796,8 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "vcenter": {
    "label": "VMWare vCenter",
@@ -1720,7 +1814,9 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "icon": "hypervisor",
+   "console": "vnc",
+   "vendor": "vmware"
   },
   "veloedge": {
    "label": "Velocloud Edge",
@@ -1736,7 +1832,8 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "vmware"
   },
   "velogw": {
    "label": "Velocloud Gateway",
@@ -1754,7 +1851,8 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "vmware"
   },
   "veloorch": {
    "label": "Velocloud Orchestrator",
@@ -1771,7 +1869,9 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "vmware"
   },
   "veos": {
    "label": "Arista vEOS",
@@ -1785,7 +1885,8 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "arista"
   },
   "versaana": {
    "label": "Versa Analytics",
@@ -1799,7 +1900,9 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "versa"
   },
   "versadir": {
    "label": "Versa Director",
@@ -1814,7 +1917,9 @@
     "-cpu",
     "host"
    ],
-   "console": "vnc"
+   "icon": "controller",
+   "console": "vnc",
+   "vendor": "versa"
   },
   "versafvnf": {
    "label": "Versa FlexVNF",
@@ -1828,7 +1933,8 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "versa"
   },
   "vios": {
    "label": "Cisco vIOS",
@@ -1846,7 +1952,8 @@
     "host"
    ],
    "iface_prefix": "Gi0/",
-   "iface_start": 0
+   "iface_start": 0,
+   "vendor": "cisco"
   },
   "viosl2": {
    "label": "Cisco vIOS-L2",
@@ -1864,7 +1971,8 @@
     "host"
    ],
    "iface_prefix": "Gi0/",
-   "iface_start": 0
+   "iface_start": 0,
+   "vendor": "cisco"
   },
   "vjunosevoefi": {
    "label": "Juniper vJunos-Evolved (EFI)",
@@ -1876,7 +1984,8 @@
     "re0:mgmt-0"
    ],
    "iface_prefix": "et-0/0/",
-   "iface_start": 0
+   "iface_start": 0,
+   "vendor": "juniper"
   },
   "vjunosrouter": {
    "label": "Juniper vJunos-router",
@@ -1892,7 +2001,8 @@
    "extra": [
     "-smbios",
     "type=1,product=VM-VMX,family=lab"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "vjunosswitch": {
    "label": "Juniper vJunos-switch",
@@ -1908,7 +2018,8 @@
    "extra": [
     "-smbios",
     "type=1,product=VM-VEX,family=lab"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "vmx": {
    "label": "Juniper vMX",
@@ -1920,7 +2031,8 @@
    "extra": [
     "-machine",
     "pc"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "vmxvcp": {
    "label": "Juniper vMX VCP",
@@ -1934,7 +2046,18 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "iface_names": [
+    "em0",
+    "em1 int"
+   ],
+   "pair": {
+    "with": "vmxvfp",
+    "iface": 1,
+    "peer_iface": 1,
+    "label": "VFP"
+   },
+   "vendor": "juniper"
   },
   "vmxvfp": {
    "label": "Juniper vMX VFP",
@@ -1948,7 +2071,20 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "iface_names": [
+    "ext",
+    "int"
+   ],
+   "iface_prefix": "ge-0/0/",
+   "iface_start": 0,
+   "pair": {
+    "with": "vmxvcp",
+    "iface": 1,
+    "peer_iface": 1,
+    "label": "VCP"
+   },
+   "vendor": "juniper"
   },
   "vnam": {
    "label": "Cisco vNAM",
@@ -1963,7 +2099,8 @@
     "-rtc",
     "base=utc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "cisco"
   },
   "vqfxpfe": {
    "label": "Juniper vQFX PFE",
@@ -1976,7 +2113,18 @@
     "-machine",
     "pc"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "iface_names": [
+    "em0",
+    "em1 int"
+   ],
+   "pair": {
+    "with": "vqfxre",
+    "iface": 1,
+    "peer_iface": 1,
+    "label": "RE"
+   },
+   "vendor": "juniper"
   },
   "vqfxre": {
    "label": "Juniper vQFX RE",
@@ -1990,7 +2138,21 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "iface_names": [
+    "em0",
+    "em1 int",
+    "em2 unused"
+   ],
+   "iface_prefix": "xe-0/0/",
+   "iface_start": 0,
+   "pair": {
+    "with": "vqfxpfe",
+    "iface": 1,
+    "peer_iface": 1,
+    "label": "PFE"
+   },
+   "vendor": "juniper"
   },
   "vsrx": {
    "label": "Juniper vSRX",
@@ -2009,7 +2171,8 @@
     "fxp0"
    ],
    "iface_prefix": "ge-0/0/",
-   "iface_start": 0
+   "iface_start": 0,
+   "vendor": "juniper"
   },
   "vsrx30": {
    "label": "Juniper vSRX3.0",
@@ -2030,7 +2193,8 @@
     "qemu64,+ssse3,+sse4.1,+sse4.2,+x2apic,+aes,pclmulqdq",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "vsrxng": {
    "label": "Juniper vSRX NextGen",
@@ -2046,7 +2210,8 @@
     "host",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "vendor": "juniper"
   },
   "vtbond": {
    "label": "Viptela vBond",
@@ -2065,7 +2230,9 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "cisco"
   },
   "vtedge": {
    "label": "Viptela vEdge",
@@ -2084,7 +2251,8 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "vtmgmt": {
    "label": "Viptela vManage",
@@ -2100,7 +2268,9 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "cisco"
   },
   "vtsmart": {
    "label": "Viptela vSmart",
@@ -2116,7 +2286,9 @@
     "pc",
     "-cpu",
     "host"
-   ]
+   ],
+   "icon": "controller",
+   "vendor": "cisco"
   },
   "vwaas": {
    "label": "Cisco vWAAS",
@@ -2130,7 +2302,8 @@
     "pc",
     "-smbios",
     "type=1,manufacturer=Cisco Systems Inc.,product=KVM"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "vwlc": {
    "label": "Cisco vWLC",
@@ -2144,7 +2317,9 @@
     "pc",
     "-rtc",
     "base=utc"
-   ]
+   ],
+   "icon": "wlc",
+   "vendor": "cisco"
   },
   "vyos": {
    "label": "VyOS",
@@ -2176,7 +2351,8 @@
     "qemu64,+fsgsbase"
    ],
    "console": "vnc",
-   "disk_if": "ide"
+   "disk_if": "ide",
+   "vendor": "microsoft"
   },
   "win10": {
    "label": "Windows 10",
@@ -2191,7 +2367,8 @@
     "-cpu",
     "host,+fsgsbase"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "microsoft"
   },
   "winserver": {
    "label": "Windows Server",
@@ -2206,7 +2383,8 @@
     "-cpu",
     "qemu64,+fsgsbase"
    ],
-   "console": "vnc"
+   "console": "vnc",
+   "vendor": "microsoft"
   },
   "xrv": {
    "label": "Cisco XRv",
@@ -2220,7 +2398,8 @@
     "pc,usb=off",
     "-rtc",
     "base=utc,driftfix=slew"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "xrv9k": {
    "label": "Cisco XRv 9000",
@@ -2238,7 +2417,8 @@
     "base=utc,driftfix=slew",
     "-cpu",
     "host"
-   ]
+   ],
+   "vendor": "cisco"
   },
   "zabbix": {
    "label": "Zabbix",
@@ -2251,6 +2431,7 @@
     "-machine",
     "pc"
    ],
+   "icon": "controller",
    "console": "vnc"
   }
  }

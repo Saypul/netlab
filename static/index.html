@@ -75,7 +75,8 @@
     <svg id="canvas" width="2400" height="1600" viewBox="0 0 2400 1600" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <!-- 3D device icons, lit from the upper left: light top faces, a metal front (orange when the node
-             runs, via --side / --dark), darker right faces. The symbols mark what they are on the top or front face. -->
+             runs, via --side / --dark), darker right faces. The symbols mark what they are on the top or front face.
+             --brand (set on the <use>) colors a vendor stripe; without it the stripe is not drawn. -->
         <linearGradient id="g-side" x1="0" x2="1">
           <stop offset="0" stop-color="#8E8E93"/><stop offset=".35" stop-color="#D9D9DC"/><stop offset="1" stop-color="#5A5A5F"/>
         </linearGradient>
@@ -109,6 +110,7 @@
         <symbol id="ico-router" viewBox="0 0 48 48">
           <ellipse cx="24" cy="42" rx="20" ry="3.5" fill="url(#g-shadow)" stroke="none"/>
           <path d="M3 18v13a21 8.5 0 0 0 42 0V18" stroke-width="1.4" style="fill: var(--side, url(#g-side))"/>
+          <path d="M3.4 27.5a21 8.5 0 0 0 41.2 0v3a21 8.5 0 0 1-41.2 0z" stroke="none" style="fill: var(--brand, none)"/>
           <ellipse cx="24" cy="18" rx="21" ry="8.5" stroke-width="1.4" fill="url(#g-top)"/>
           <path fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
                 d="M13.34 15.48L23.18 15.48M23.18 15.48L19.9 14.04M23.18 15.48L19.9 16.92M34.66 20.52L24.82 20.52M24.82 20.52L28.1 19.08M24.82 20.52L28.1 21.96M29.74 13.32L29.74 17.64M29.74 17.64L26.46 16.2M29.74 17.64L33.02 16.2M18.26 22.68L18.26 18.36M18.26 18.36L14.98 19.8M18.26 18.36L21.54 19.8"/>
@@ -123,6 +125,7 @@
           <!-- two pairs of opposite arrows lying on the top face -->
           <path fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
                 d="M8.5 17.5h19m0 0-3-1.8m3 1.8-3 1.8M40 12.5H21m0 0 3-1.8M21 12.5l3 1.8"/>
+          <rect x="3.7" y="32.4" width="30.6" height="2.9" stroke="none" style="fill: var(--brand, none)"/>
           <g fill="#2A2A2E" stroke="none">
             <rect x="6" y="27.5" width="3" height="2.8"/><rect x="10.5" y="27.5" width="3" height="2.8"/>
             <rect x="15" y="27.5" width="3" height="2.8"/><rect x="19.5" y="27.5" width="3" height="2.8"/>
@@ -136,6 +139,7 @@
             <path d="M33 15l9-8v26l-9 8z" style="fill: var(--dark, url(#g-dark))"/>
             <path d="M5 15h28l9-8H14z" fill="url(#g-top)"/>
           </g>
+          <rect x="5.7" y="37.6" width="26.6" height="2.7" stroke="none" style="fill: var(--brand, none)"/>
           <!-- brick courses on the front and the side -->
           <path fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.2"
                 d="M5 21.5h28M5 28h28M5 34.5h28M14 15v6.5M24 15v6.5M9.5 21.5V28M19 21.5V28M28.5 21.5V28M14 28v6.5M24 28v6.5M9.5 34.5V41M19 34.5V41M28.5 34.5V41"/>
@@ -152,6 +156,7 @@
             <path d="M5 8h34l4-4H9z" fill="url(#g-top)"/>
           </g>
           <rect x="7.5" y="10.5" width="29" height="19" fill="url(#g-screen)" stroke="none"/>
+          <rect x="16" y="30" width="12" height="1.4" stroke="none" style="fill: var(--brand, none)"/>
           <path d="M9.5 12.5l9 0-9 8z" fill="#FFFFFF" fill-opacity=".14" stroke="none"/>
         </symbol>
         <symbol id="ico-server" viewBox="0 0 48 48">
@@ -173,7 +178,60 @@
             <circle cx="26" cy="23" r="1" style="fill: var(--led, #8E8E93)"/>
             <circle cx="26" cy="30.5" r="1" style="fill: var(--led, #8E8E93)"/>
             <rect x="13.5" y="36.5" width="15" height="1.2" fill="#FFFFFF" fill-opacity=".5"/>
+            <rect x="11.7" y="39.5" width="18.6" height="2.8" style="fill: var(--brand, none)"/>
           </g>
+        </symbol>
+        <symbol id="ico-lb" viewBox="0 0 48 48">
+          <ellipse cx="24" cy="40" rx="21" ry="3.2" fill="url(#g-shadow)" stroke="none"/>
+          <g stroke-width="1.4" stroke-linejoin="round">
+            <path d="M3 21h32v15H3z" style="fill: var(--side, url(#g-side))"/>
+            <path d="M35 21l10-12v15l-10 12z" style="fill: var(--dark, url(#g-dark))"/>
+            <path d="M3 21h32l10-12H13z" fill="url(#g-top)"/>
+          </g>
+          <rect x="3.7" y="32.4" width="30.6" height="2.9" stroke="none" style="fill: var(--brand, none)"/>
+          <!-- one flow fanning out to three on the top face -->
+          <path fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                d="M8 15h9m0 0 8-4.5h12m-20 4.5h19m-19 0 7 4.5h10m-1.6-10.4 2.6 1.4-2.6 1.4m3.4 2.6 2.6 1.4-2.6 1.4m-2.4 3.1 2.6 1.4-2.6 1.4"/>
+          <path d="M8 27h22" stroke="#2A2A2E" stroke-width="2" stroke-dasharray="3 1.5"/>
+        </symbol>
+        <symbol id="ico-wlc" viewBox="0 0 48 48">
+          <ellipse cx="24" cy="40" rx="21" ry="3.2" fill="url(#g-shadow)" stroke="none"/>
+          <g stroke-width="1.4" stroke-linejoin="round">
+            <path d="M3 21h32v15H3z" style="fill: var(--side, url(#g-side))"/>
+            <path d="M35 21l10-12v15l-10 12z" style="fill: var(--dark, url(#g-dark))"/>
+            <path d="M3 21h32l10-12H13z" fill="url(#g-top)"/>
+          </g>
+          <rect x="3.7" y="32.4" width="30.6" height="2.9" stroke="none" style="fill: var(--brand, none)"/>
+          <!-- radio waves rising from the top face -->
+          <circle cx="24" cy="15" r="1.6" stroke="none" fill="#111111"/>
+          <path fill="none" stroke-width="1.6" stroke-linecap="round" d="M19.5 11.5a6.5 6.5 0 0 1 9 0M16.3 8.3a11 11 0 0 1 15.4 0M13 5.2a15.5 15.5 0 0 1 22 0"/>
+          <path d="M8 27h22" stroke="#2A2A2E" stroke-width="2" stroke-dasharray="3 1.5"/>
+        </symbol>
+        <symbol id="ico-hypervisor" viewBox="0 0 48 48">
+          <ellipse cx="24" cy="42" rx="20" ry="3" fill="url(#g-shadow)" stroke="none"/>
+          <!-- three stacked layers: hardware, hypervisor, virtual machines -->
+          <g stroke-width="1.3" stroke-linejoin="round">
+            <path d="M4 34h30v6H4z" style="fill: var(--side, url(#g-side))"/><path d="M34 34l9-7v6l-9 7z" style="fill: var(--dark, url(#g-dark))"/>
+            <path d="M4 34h30l9-7H13z" fill="url(#g-top)"/>
+            <path d="M4 25h30v6H4z" style="fill: var(--side, url(#g-side))"/><path d="M34 25l9-7v6l-9 7z" style="fill: var(--dark, url(#g-dark))"/>
+            <path d="M4 25h30l9-7H13z" fill="url(#g-top)"/>
+            <path d="M8 16h8v6H8zM18.5 16h8v6h-8zM29 16h5v6h-5z" style="fill: var(--front, url(#g-front))"/>
+            <path d="M8 16h8l4-3h-8zM18.5 16h8l4-3h-8zM29 16h5l4-3h-5zM34 16l4-3v6l-4 3z" fill="url(#g-top)"/>
+          </g>
+          <rect x="4.7" y="37.2" width="28.6" height="2.4" stroke="none" style="fill: var(--brand, none)"/>
+        </symbol>
+        <symbol id="ico-controller" viewBox="0 0 48 48">
+          <ellipse cx="24" cy="43.5" rx="14" ry="2.8" fill="url(#g-shadow)" stroke="none"/>
+          <g stroke-width="1.4" stroke-linejoin="round">
+            <path d="M11 10h20v33H11z" style="fill: var(--front, url(#g-front))"/>
+            <path d="M31 10l7-6v33l-7 6z" style="fill: var(--dark, url(#g-dark))"/>
+            <path d="M11 10h20l7-6H18z" fill="url(#g-top)"/>
+          </g>
+          <!-- a management console: a dashboard with a trend line -->
+          <rect x="13.5" y="13" width="15" height="13" fill="url(#g-screen)" stroke="none"/>
+          <path d="M15 23l3.5-4 3 2.5 5-6" fill="none" stroke="#3DDC84" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g stroke="none" fill="#2A2A2E"><rect x="13.5" y="29" width="15" height="2"/><rect x="13.5" y="33" width="15" height="2"/></g>
+          <rect x="11.7" y="39.5" width="18.6" height="2.8" stroke="none" style="fill: var(--brand, none)"/>
         </symbol>
         <symbol id="ico-cloud" viewBox="0 0 48 48">
           <ellipse cx="24" cy="40" rx="18" ry="2.8" fill="url(#g-shadow)" stroke="none"/>

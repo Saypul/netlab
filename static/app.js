@@ -5,6 +5,14 @@ const SVGNS = "http://www.w3.org/2000/svg";
 const GROUPS = [["router", "Router"], ["switch", "Switch"], ["firewall", "Firewall"], ["host", "PC / Host"], ["cloud", "Cloud"], ["other", "Other"]];
 const CATEGORY_ICON = { router: "ico-router", switch: "ico-switch", firewall: "ico-firewall", host: "ico-pc", cloud: "ico-cloud", other: "ico-server" };
 const DRAG_TYPE = "application/x-netlab-device";
+// vendor stripe on device icons (catalog "vendor"); "icon" in the catalog picks lb, wlc, hypervisor or controller
+const VENDOR_COLOR = { cisco: "#049FD9", juniper: "#84B135", huawei: "#E40521", h3c: "#D71920", hp: "#0096D6",
+  aruba: "#FF8300", fortinet: "#EE3124", paloalto: "#FA582D", checkpoint: "#E4007D", arista: "#2E5A9C", nokia: "#124191",
+  f5: "#E21D38", vmware: "#0091DA", microsoft: "#0078D4", mikrotik: "#293239", sophos: "#005BC8", sonicwall: "#FF791A",
+  citrix: "#452170", versa: "#6E2C8E", a10: "#F58025" };
+const iconOf = (meta, category) => (meta?.icon ? `ico-${meta.icon}` : CATEGORY_ICON[category]);
+const brandOf = (meta) => (VENDOR_COLOR[meta?.vendor] ? `--brand: ${VENDOR_COLOR[meta.vendor]}` : "");
+const iconSvg = (meta, category) => `<svg viewBox="0 0 48 48"><use href="#${iconOf(meta, category)}" style="${brandOf(meta)}"/></svg>`;
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -671,7 +679,7 @@ function devices() {
   ];
   if (state.tpl.qemu_available) {
     for (const img of state.tpl.qemu_images) {
-      out.push({ category: knownCategory(img.category), label: img.label || img.name, place: { template: "qemu", image: img.name } });
+      out.push({ category: knownCategory(img.category), label: img.label || img.name, meta: img, place: { template: "qemu", image: img.name } });
     }
   }
   for (const b of state.tpl.clouds.host_bridges) {
@@ -688,13 +696,15 @@ function devices() {
     if (have.has(c.key)) continue;
     const ram = c.ram >= 1024 ? `${+(c.ram / 1024).toFixed(1)} GB` : `${c.ram} MB`;
     const vnc = c.console === "vnc" ? " Its console is graphical (VNC), which NetLab does not show yet: only its serial console opens." : "";
-    out.push({ category: knownCategory(c.category), label: c.label, upload: c.key, missing: {
+    out.push({ category: knownCategory(c.category), label: c.label, upload: c.key, meta: c, missing: {
       sub: `no image · ${ram} RAM${vnc ? " · VNC" : ""}`, title: `No image yet. Needs ${ram} RAM. Click to download one from ishare2 or upload your own.${vnc}` } });
   }
   return out;
 }
 
 const showMissing = () => store.get("netlab.showMissing") !== "0";
+
+const nodeMeta = (n) => (n.template === "qemu" ? state.tpl.qemu_images.find((m) => m.name === n.image) : null);
 
 function nodeCategory(n) {
   if (n.template !== "qemu") return state.tpl.templates[n.template].category;
@@ -715,7 +725,7 @@ function renderPalette() {
     for (const d of items) {
       if (d.missing) {
         const b = el("button", { class: "tool missing", title: d.missing.title });
-        b.innerHTML = `<svg viewBox="0 0 48 48"><use href="#${CATEGORY_ICON[cat]}"/></svg>`;
+        b.innerHTML = iconSvg(d.meta, cat);
         b.append(el("span", {}, d.label, el("small", { text: d.missing.sub })));
         b.onclick = () => (d.upload ? manageImages(d.upload) : toast(d.missing.help));
         box.append(b);
@@ -723,7 +733,7 @@ function renderPalette() {
       }
       const mode = { place: d.place };
       const b = el("button", { class: "tool", draggable: "true", title: "Drag onto the lab sheet, or click it and then click the sheet" });
-      b.innerHTML = `<svg viewBox="0 0 48 48"><use href="#${CATEGORY_ICON[cat]}"/></svg>`;
+      b.innerHTML = iconSvg(d.meta, cat);
       b.append(el("span", { text: d.label }));
       b.onclick = () => setMode(mode);
       b.addEventListener("dragstart", (e) => {
@@ -741,7 +751,11 @@ function renderPalette() {
 
 async function placeDevice(place, p) {
   if (place.network) await api("POST", `/labs/${state.lab.id}/networks`, { ...p, type: place.type, bridge: place.bridge });
-  else await api("POST", `/labs/${state.lab.id}/nodes`, { template: place.template, image: place.image, ...p });
+  else {
+    const n = await api("POST", `/labs/${state.lab.id}/nodes`, { template: place.template, image: place.image, ...p });
+    // two-VM devices (vMX VCP + VFP, vQFX RE + PFE) come with their partner, wired on the internal port
+    if (nodeMeta(n)?.pair) await pairNode(n).catch(() => {});
+  }
   await reloadLab();
 }
 
@@ -883,7 +897,7 @@ function render() {
     links.append(g);
   }
 
-  const drawThing = (kind, o, icon, running, folio) => {
+  const drawThing = (kind, o, icon, running, folio, brand = "") => {
     const g = svg("g", {
       class: `node${running ? " running" : ""}${isSel(kind, o.id) ? " sel" : ""}${pickedFrom(kind, o.id) ? " pick" : ""}`
         + (kind === "node" && state.aiActive.has(o.id) ? " ai" : ""),
@@ -891,7 +905,7 @@ function render() {
     });
     g.append(svg("rect", { class: "frame", x: -34, y: -34, width: 68, height: 84 }));
     g.append(svg("rect", { class: "pad", x: -24, y: -24, width: 48, height: 48 }));
-    g.append(svg("use", { href: `#${icon}`, class: "icon", x: -24, y: -24, width: 48, height: 48 }));
+    g.append(svg("use", { href: `#${icon}`, class: "icon", x: -24, y: -24, width: 48, height: 48, style: brand }));
     const label = svg("text", { class: "label", x: 0, y: 42 });
     label.textContent = o.name;
     g.append(label);
@@ -912,7 +926,8 @@ function render() {
   };
   for (const n of Object.values(lab.networks)) drawThing("network", n, (n.type || "bridge") === "bridge" ? "ico-switch" : "ico-cloud", false, null);
   for (const n of Object.values(lab.nodes)) {
-    drawThing("node", n, CATEGORY_ICON[nodeCategory(n)], state.status[n.id] === "running", n.id);
+    const meta = nodeMeta(n);
+    drawThing("node", n, iconOf(meta, nodeCategory(n)), state.status[n.id] === "running", n.id, brandOf(meta));
   }
 }
 
@@ -1243,6 +1258,12 @@ function linksOf(nodeId) {
     l.a.node === nodeId ? [[l.a.iface, l.b]] : l.b.node === nodeId ? [[l.b.iface, l.a]] : []);
 }
 
+async function pairNode(n) {
+  const r = await api("POST", `/labs/${state.lab.id}/nodes/${n.id}/pair`);
+  toast(r.added ? `Added ${r.peer_name} and connected it to ${n.name} on the internal port.`
+    : `Connected ${n.name} to ${r.peer_name} on the internal port.`);
+}
+
 // node actions shared by the inspector and the click menu: [label, fn, class]
 function nodeActions(n) {
   const tpl = state.tpl.templates[n.template];
@@ -1250,6 +1271,10 @@ function nodeActions(n) {
   const path = `/labs/${state.lab.id}/nodes/${n.id}`;
   const run = (a) => async () => { await api("POST", `${path}/${a}`); await reloadLab(); };
   const out = [running ? ["Stop", run("stop")] : ["Start", run("start"), "accent"]];
+  const pair = nodeMeta(n)?.pair;
+  if (pair && !Object.values(state.lab.links).some((l) => [l.a, l.b].some((e) => e.node === n.id && e.iface === pair.iface))) {
+    out.push([`Connect ${pair.label}`, async () => { try { await pairNode(n); } finally { await reloadLab(); } }]);
+  }
   if (running) for (const c of tpl.consoles) out.push([`Console: ${c}`, () => openConsole(n, c)]);
   if (n.template !== "qemu") out.push(["Startup config", () => editConfig(n)]);
   out.push(["Wipe", async () => {

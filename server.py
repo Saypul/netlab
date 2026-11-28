@@ -346,11 +346,11 @@ async def node_exec(lab_id: str, node_id: str, body: dict = Body(...)):
 
 @app.post("/api/labs/{lab_id}/nodes/{node_id}/{action}", dependencies=[lab_api])
 def node_action(lab_id: str, node_id: str, action: str):
-    fn = {"start": engine.start_node, "stop": engine.stop_node, "wipe": engine.wipe_node}.get(action)
+    fn = {"start": engine.start_node, "stop": engine.stop_node, "wipe": engine.wipe_node,
+          "pair": engine.pair_node}.get(action)
     if not fn:
         raise HTTPException(404)
-    fn(lab_id, node_id)
-    return {"ok": True}
+    return fn(lab_id, node_id) or {"ok": True}
 
 
 @app.post("/api/labs/{lab_id}/networks", dependencies=[lab_api])

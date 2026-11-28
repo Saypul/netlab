@@ -69,6 +69,17 @@ OVERRIDES = {
     "vjunosevoefi": {"label": "Juniper vJunos-Evolved (EFI)", "category": "router", "cpu": 4, "ram": 8192, "ifaces": 12,
                      "iface_names": ["re0:mgmt-0"], "iface_prefix": "et-0/0/", "iface_start": 0},
     # newer Juniper images without an EVE-NG template in the sources above (settings from Juniper's KVM guide)
+    # two-VM devices: the control plane VM and the forwarding VM talk over an internal link ("pair")
+    "vmxvcp": {"label": "Juniper vMX VCP", "category": "router", "ifaces": 2, "iface_names": ["em0", "em1 int"],
+               "pair": {"with": "vmxvfp", "iface": 1, "peer_iface": 1, "label": "VFP"}},
+    "vmxvfp": {"label": "Juniper vMX VFP", "category": "router", "ifaces": 12, "iface_names": ["ext", "int"],
+               "iface_prefix": "ge-0/0/", "iface_start": 0,
+               "pair": {"with": "vmxvcp", "iface": 1, "peer_iface": 1, "label": "VCP"}},
+    "vqfxre": {"label": "Juniper vQFX RE", "category": "switch", "ifaces": 15,
+               "iface_names": ["em0", "em1 int", "em2 unused"], "iface_prefix": "xe-0/0/", "iface_start": 0,
+               "pair": {"with": "vqfxpfe", "iface": 1, "peer_iface": 1, "label": "PFE"}},
+    "vqfxpfe": {"label": "Juniper vQFX PFE", "category": "switch", "ifaces": 2, "iface_names": ["em0", "em1 int"],
+                "pair": {"with": "vqfxre", "iface": 1, "peer_iface": 1, "label": "RE"}},
     "vjunosrouter": {"label": "Juniper vJunos-router", "category": "router", "cpu": 4, "ram": 5120, "ifaces": 10,
                      "iface_names": ["fxp0"], "iface_prefix": "ge-0/0/", "iface_start": 0,
                      "extra": ["-smbios", "type=1,product=VM-VMX,family=lab"]},
@@ -92,6 +103,27 @@ NAME_CATEGORY = [
     ("router", r"^(vios|xrv|iosxr|csr|isrv|vmx|junipervrr|huaweiar|ne\d|timos|h3cvsr|danos|tnsr|6wind|vtedge|"
                r"ruijieroute|hpvsr|mikrotik|vyos)"),
     ("host", r"^(win|linux|kali|alpine|ubuntu|centos|debian|macos|osx|freebsd|tcl|server)"),
+]
+# device icon by template icon or name (default: by category)
+ICONS = [
+    ("lb", r"load balancer|^(bigip|bigiq|a10|alteon|nsvpx|brocadevadx|kemp|radware|h3cvlb|zeus)"),
+    ("wlc", r"vwlc|aruba_ctrl|^(c9800cl|vwlc|aruba$|arubamm|vsz)"),
+    ("hypervisor", r"esxi|proxmox|openstack|^(esxi|proxmox|openstack|nutanix)"),
+    ("controller", r"vmanage|vsmart|vbond|ise\.png|prime|panorama|junosspace|dcnm|apic|stealthmc|veloorch|vdirector|"
+                   r"vanalytic|sp_orch|^(vtmgmt|vtsmart|vtbond|ise|prime|dcnm|jspace|panorama|fmc|cpsms|veloorch|"
+                   r"versadir|versaana|silverorch|ctxsdwc|apstra|cvp|nsx|vcenter|stealth|zabbix|nagios|scrutinizer)"),
+]
+# vendor stripe on the icon, by catalog key
+VENDORS = [
+    ("cisco", r"^(vios|viosl2|csr|catalyst8000v|c9800|xrv|nxos|titanium|asa|firepower|ise|prime|cucm|cips|coeus|phoebe|"
+              r"stealth|vwlc|vwaas|dcnm|ucspe|vnam|cda|acs|isrv|trex|vt)"),
+    ("juniper", r"^(vmx|vqfx|vsrx|vjunos|junipervrr|jspace|juniper|apstra)"),
+    ("huawei", r"^(huawei|ne40e|ne5000e|ne9000|ce12800|ce6800|cx$)"),
+    ("h3c", r"^h3c"), ("hp", r"^hpvsr"), ("aruba", r"^(aruba|clearpass)"), ("fortinet", r"^fortinet"),
+    ("paloalto", r"^(paloalto|panorama)"), ("checkpoint", r"^(cpsg|cpsms)"), ("arista", r"^veos"),
+    ("nokia", r"^timos"), ("f5", r"^(bigip|bigiq)"), ("vmware", r"^(esxi|vcenter|nsx|velo)"),
+    ("microsoft", r"^win"), ("mikrotik", r"^mikrotik"), ("sophos", r"^sophos"), ("sonicwall", r"^sonicwall"),
+    ("citrix", r"^(ctxsdw|nsvpx)"), ("versa", r"^versa"), ("a10", r"^a10"),
 ]
 NICS = {"virtio-net-pci", "e1000", "e1000e", "vmxnet3", "rtl8139", "e1000-82545em", "i82559er", "i82557b", "pcnet"}
 
@@ -167,6 +199,8 @@ def convert(key, t):
     extra = qemu_extra(t.get("qemu_options"))
     if extra:
         entry["extra"] = extra
+    icon = str(t.get("icon", "")).lower()
+    entry["icon"] = next((i for i, rx in ICONS if re.search(rx, icon) or re.search(rx, key)), None)
     if str(t.get("console", "telnet")).lower() != "telnet":
         entry["console"] = str(t["console"]).lower()
     return entry
@@ -218,6 +252,11 @@ def main():
     for k in sorted(used.keys() | set(OVERRIDES)):
         entry = convert(k, templates[k]) if k in templates else {"label": k, "category": "other", "ram": 1024, "ifaces": 4}
         entry.update(OVERRIDES.get(k, {}))
+        if not entry.get("icon"):
+            entry.pop("icon", None)
+        vendor = next((v for v, rx in VENDORS if re.search(rx, k)), None)
+        if vendor:
+            entry["vendor"] = vendor
         catalog[k] = entry
     OUT.write_text(json.dumps({"source": "EVE-NG/PNETLab templates for the images listed by ishare2 "
                                          f"(index {index.get('last_update', '')[:10]})",

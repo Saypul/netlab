@@ -387,7 +387,8 @@ def delete_image(name):
 
 
 def templates():
-    catalog = [{"key": k, "label": v["label"], "category": v["category"], "ram": v["ram"], "console": v.get("console")}
+    catalog = [{"key": k, "label": v["label"], "category": v["category"], "ram": v["ram"], "console": v.get("console"),
+                "icon": v.get("icon"), "vendor": v.get("vendor")}
                for k, v in sorted(QEMU_CATALOG.items(), key=lambda kv: kv[1]["label"].lower())]
     return {"templates": TEMPLATES, "qemu_images": qemu_images(), "qemu_catalog": catalog, "clouds": clouds(),
             "qemu_available": bool(shutil.which("qemu-system-x86_64"))}
@@ -554,6 +555,39 @@ def add_link(lab_id, spec):
         save(lab)
     _wire_link(lab, link)
     return link
+
+
+def pair_node(lab_id, node_id):
+    """Wire a two-VM device (vMX VCP + VFP, vQFX RE + PFE): link the node's internal port to its partner,
+    using an unlinked partner already in the lab or adding one next to it from the closest image version."""
+    lab = load(lab_id)
+    node = lab["nodes"].get(node_id) or _raise("node not found")
+    pair = image_meta(node["image"]).get("pair") if node.get("image") else None
+    if not pair:
+        raise LabError(f"{node['name']} does not need a partner VM")
+    if any(e["iface"] == pair["iface"] for e in _node_ends(lab, node_id)):
+        raise LabError(f"{node['name']} is already connected to its {pair['label']}")
+
+    def free(n):
+        return (n["id"] != node_id and n.get("image") and image_meta(n["image"])["template"] == pair["with"]
+                and not any(e["iface"] == pair["peer_iface"] for e in _node_ends(lab, n["id"])))
+    peer = next((n for n in lab["nodes"].values() if free(n)), None)
+    added = peer is None
+    if added:
+        images = [m["name"] for m in qemu_images() if m["template"] == pair["with"]]
+        if not images:
+            raise LabError(f"no {QEMU_CATALOG[pair['with']]['label']} image on the server yet. Download one "
+                           f"(Download / upload VM image), then use Connect {pair['label']} on {node['name']}")
+        version = node["image"][len(_catalog_prefix(node["image"]) or ""):]
+
+        def shared(img):  # length of the version text both images start with, e.g. -16.1r3.10-domestic-
+            v = img[len(_catalog_prefix(img) or ""):]
+            return len(os.path.commonprefix([v, version]))
+        peer = add_node(lab_id, {"template": "qemu", "image": max(images, key=shared),
+                                 "name": f"{node['name']}-{pair['label']}", "x": node["x"] + 140, "y": node["y"]})
+    link = add_link(lab_id, {"a": {"node": node_id, "iface": pair["iface"]},
+                             "b": {"node": peer["id"], "iface": pair["peer_iface"]}})
+    return {"peer": peer["id"], "peer_name": peer["name"], "added": added, "link": link["id"]}
 
 
 def delete_link(lab_id, link_id):
