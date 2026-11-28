@@ -50,7 +50,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -71,7 +71,7 @@
    "cpu": 2,
    "ram": 6144,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -113,7 +113,7 @@
    "cpu": 3,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -169,7 +169,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -204,7 +204,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -220,7 +220,7 @@
    "cpu": 2,
    "ram": 2048,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -274,7 +274,7 @@
    "cpu": 2,
    "ram": 2048,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc"
@@ -291,7 +291,7 @@
    "nic": "virtio-net-pci",
    "iface_names": [
     "MEth0/0/0",
-    "NULL0"
+    "unused"
    ],
    "iface_prefix": "GE1/0/",
    "iface_start": 0,
@@ -314,7 +314,7 @@
    "nic": "virtio-net-pci",
    "iface_names": [
     "MEth0/0/0",
-    "NULL0"
+    "unused"
    ],
    "iface_prefix": "GE1/0/",
    "iface_start": 0,
@@ -334,7 +334,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 5,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -351,7 +351,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -367,7 +367,7 @@
    "cpu": 1,
    "ram": 4096,
    "ifaces": 3,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -382,7 +382,7 @@
    "cpu": 4,
    "ram": 6144,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -397,7 +397,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -412,7 +412,7 @@
    "cpu": 4,
    "ram": 8192,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -428,7 +428,7 @@
    "cpu": 1,
    "ram": 3072,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -539,8 +539,8 @@
    "ifaces": 12,
    "nic": "virtio-net-pci",
    "iface_names": [
-    "LoopBack2147483647",
-    "NULL0"
+    "GE0/0/0",
+    "unused"
    ],
    "iface_prefix": "Ethernet1/0/",
    "iface_start": 0,
@@ -641,7 +641,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -660,7 +660,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 3,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -676,7 +676,7 @@
    "cpu": 4,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -692,7 +692,7 @@
    "cpu": 4,
    "ram": 8192,
    "ifaces": 5,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -727,7 +727,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -742,7 +742,7 @@
    "cpu": 1,
    "ram": 1024,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -761,7 +761,7 @@
    "cpu": 1,
    "ram": 1024,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -780,7 +780,7 @@
    "cpu": 1,
    "ram": 1024,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -799,7 +799,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -818,7 +818,7 @@
    "cpu": 1,
    "ram": 1024,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -838,7 +838,7 @@
    "cpu": 1,
    "ram": 1024,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -858,7 +858,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -877,7 +877,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "Gi1/",
    "iface_start": 0,
    "extra": [
@@ -896,7 +896,7 @@
    "cpu": 2,
    "ram": 2048,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "e0/",
    "iface_start": 0,
    "extra": [
@@ -912,7 +912,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "em",
    "iface_start": 0,
    "extra": [
@@ -976,7 +976,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc"
@@ -1001,7 +1001,7 @@
    "cpu": 4,
    "ram": 8192,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1196,8 +1196,8 @@
    "ifaces": 12,
    "nic": "virtio-net-pci",
    "iface_names": [
-    "LoopBack2147483647",
-    "NULL0"
+    "GE0/0/0",
+    "unused"
    ],
    "iface_prefix": "Ethernet1/0/",
    "iface_start": 0,
@@ -1219,8 +1219,8 @@
    "ifaces": 12,
    "nic": "virtio-net-pci",
    "iface_names": [
-    "LoopBack2147483647",
-    "NULL0"
+    "GE0/0/0",
+    "unused"
    ],
    "iface_prefix": "Ethernet1/0/",
    "iface_start": 0,
@@ -1242,8 +1242,8 @@
    "ifaces": 12,
    "nic": "virtio-net-pci",
    "iface_names": [
-    "LoopBack2147483647",
-    "NULL0"
+    "GE0/0/0",
+    "unused"
    ],
    "iface_prefix": "Ethernet1/0/",
    "iface_start": 0,
@@ -1299,7 +1299,7 @@
    "cpu": 2,
    "ram": 8192,
    "ifaces": 8,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc"
@@ -1353,7 +1353,7 @@
    "cpu": 1,
    "ram": 512,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1384,7 +1384,7 @@
    "cpu": 2,
    "ram": 6656,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1405,7 +1405,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 5,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_prefix": "em",
    "iface_start": 0,
    "extra": [
@@ -1424,7 +1424,7 @@
    "cpu": 4,
    "ram": 16384,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1457,7 +1457,7 @@
    "cpu": 1,
    "ram": 4096,
    "ifaces": 3,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1522,7 +1522,7 @@
    "cpu": 1,
    "ram": 1000,
    "ifaces": 10,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_names": [
     "n/a"
    ],
@@ -1674,7 +1674,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1689,7 +1689,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 6,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "iface_names": [
     "Not Used"
    ],
@@ -1731,7 +1731,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1746,7 +1746,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 10,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1761,7 +1761,7 @@
    "cpu": 1,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1791,7 +1791,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc"
@@ -1805,7 +1805,7 @@
    "cpu": 2,
    "ram": 10240,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -1879,7 +1879,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 9,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -2092,7 +2092,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -2160,7 +2160,7 @@
    "cpu": 2,
    "ram": 4096,
    "ifaces": 4,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -2296,7 +2296,7 @@
    "cpu": 1,
    "ram": 4096,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -2311,7 +2311,7 @@
    "cpu": 1,
    "ram": 2048,
    "ifaces": 2,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -2360,7 +2360,7 @@
    "cpu": 4,
    "ram": 4096,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",
@@ -2376,7 +2376,7 @@
    "cpu": 1,
    "ram": 4096,
    "ifaces": 1,
-   "nic": "virtio-net-pci",
+   "nic": "e1000",
    "extra": [
     "-machine",
     "pc",

@@ -1003,6 +1003,8 @@ def _qemu_start(lab, node):
         drives += ["-drive", f"file={iso},format=raw,media=cdrom,readonly=on,if=ide,index=2", "-boot", "order=cd"]
     port = _free_port()
     nic = meta.get("nic", "virtio-net-pci")
+    if nic == "virtio-net-pci":  # no guest-programmed VLAN filter: a trunk carries every VLAN, like a cable
+        nic += ",ctrl_vlan=off"
     args = [qemu, "-name", container_name(lab_id, nid), "-m", str(node.get("ram", 1024)),
             "-smp", str(node.get("cpu", 1)), "-display", "none", "-monitor", "none",
             "-serial", f"telnet:127.0.0.1:{port},server,nowait"] + drives

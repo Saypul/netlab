@@ -172,6 +172,13 @@ image tampil abu-abu; klik untuk download dari ishare2 atau upload sendiri.
   `iosv` → `vios`, `iosvl2` → `viosl2`.
 - Seperti EVE-NG, bus disk ditentukan dari nama file: `hda.qcow2` IDE, `virtioa.qcow2` virtio, `scsia.qcow2` SCSI;
   nama lain memakai `disk_if` dari katalog.
+- Network card juga mengikuti EVE-NG: template yang tidak menyebut `qemu_nic` memakai e1000 (NX-OSv 9K, vEOS,
+  CSR1000v, ASAv, vSRX, Palo Alto, Windows, dan lainnya). Kartu virtio dijalankan dengan `ctrl_vlan=off`, jadi
+  QEMU tidak membuang frame VLAN yang tidak didaftarkan guest. Trunk 802.1Q meneruskan semua VLAN seperti kabel.
+- Huawei NE40E/NE5000E/NE9000/CX: port pertama `GE0/0/0` (management), port kedua `unused` (tidak terhubung
+  ke interface mana pun), port data `Ethernet1/0/0` mulai dari port ketiga. CE6800/CE12800: `MEth0/0/0`, `unused`,
+  lalu `GE1/0/x`. Image NE40E yang diuji hanya meneruskan trafik tanpa tag; trunk 802.1Q, Vlanif, dan
+  sub-interface dot1q tidak menjawab meskipun frame bertag sampai ke VM.
 - vMX dan vQFX terdiri dari dua VM: VCP (control plane) + VFP (forwarding), RE + PFE. Saat VCP atau RE ditaruh
   di lab, NetLab otomatis menambah VFP/PFE dari image dengan versi paling mirip dan menyambungkan port internalnya
   (vMX: VCP `em1` ↔ VFP `int`; vQFX: RE `em1` ↔ PFE `em1`). Kalau di lab sudah ada VFP/PFE yang belum tersambung,

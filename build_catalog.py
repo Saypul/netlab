@@ -142,10 +142,16 @@ def load_yaml(text):
     return t if isinstance(t, dict) and t.get("type") == "qemu" else None
 
 
+VRP_PLACEHOLDERS = {"LoopBack2147483647": "GE0/0/0", "NULL0": "unused"}
+
+
 def iface_names(t):
     """EVE eth_name + eth_format -> NetLab iface_names, iface_prefix, iface_start (None if not expressible)."""
     out = {}
     names = [str(n) for n in (t.get("eth_name") or []) if n is not None]
+    # Huawei VRP templates fill the first NICs with placeholder names: on NE40E the first is GE0/0/0
+    # (management) and the second carries no port, so data ports start at the third NIC
+    names = [VRP_PLACEHOLDERS.get(n, n) for n in names]
     if names:
         out["iface_names"] = names
     fmt = str(t.get("eth_format") or "")
@@ -190,11 +196,11 @@ def category(key, t):
 
 
 def convert(key, t):
-    nic = str(t.get("qemu_nic") or "virtio-net-pci")
+    nic = str(t.get("qemu_nic") or "e1000")  # EVE-NG and PNETLab use e1000 when the template names none
     entry = {"label": str(t.get("description") or t.get("name") or key).strip()[:60],
              "category": category(key, t), "cpu": int(t.get("cpu") or 1), "ram": int(t.get("ram") or 1024),
              "ifaces": max(1, min(int(t.get("ethernet") or 1), 24)),
-             "nic": nic if nic in NICS else "virtio-net-pci"}
+             "nic": nic if nic in NICS else "e1000"}
     entry.update(iface_names(t))
     extra = qemu_extra(t.get("qemu_options"))
     if extra:
