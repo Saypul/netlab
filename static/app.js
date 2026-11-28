@@ -406,7 +406,7 @@ async function manageImages(key) {
   const category = el("select", {}, ...GROUPS.filter(([c]) => c !== "cloud").map(([c, t]) => opt(c, t)));
   const ram = el("input", { type: "number", min: 64, max: 65536, value: 512 });
   const ifaces = el("input", { type: "number", min: 1, max: 24, value: 4 });
-  const nic = el("select", {}, opt("virtio-net-pci", "virtio"), opt("e1000", "e1000 (Cisco, MikroTik, Windows)"), opt("vmxnet3", "vmxnet3"));
+  const nic = el("select", {}, ...state.tpl.nics.map((n) => opt(n, n === "e1000" ? "e1000 (Cisco, MikroTik, Windows)" : nicName(n))));
   const diskIf = el("select", {}, opt("virtio", "virtio"), opt("ide", "IDE"), opt("scsi", "SCSI"));
   const file = el("input", { type: "file", accept: ".qcow2,.img,.raw,.vmdk,.vhd,.vhdx,.vdi,.iso" });
   const diskGb = el("input", { type: "number", min: 1, max: 512, value: 8 });
@@ -436,7 +436,16 @@ async function manageImages(key) {
       del.closest("tr").remove();
       await reloadTemplates();
     };
+    // the image's network card, for every node of it that does not pick its own; applies at the next start
+    const own = m.nic !== m.catalog_nic ? m.nic : "";
+    const nicSel = nicSelect(own, m.catalog_nic, async (v) => {
+      try { await api("PATCH", "/images/" + encodeURIComponent(m.name), { nic: v }); toast(`${m.name}: ${nicName(v || m.catalog_nic)} from the next start of its nodes.`); }
+      catch { nicSel.value = own; return; }
+      await reloadTemplates();
+    }, { inheritLabel: "Catalog" });
+    nicSel.title = "Network card. Nodes pick it up when they next start.";
     return el("tr", {}, el("td", {}, el("b", { text: m.label }), el("div", { class: "note", text: m.name + (m.iso ? " · ISO" : "") })),
+      el("td", {}, nicSel),
       el("td", { class: "num", text: fmtSize(m.size) }),
       el("td", { class: "note", text: m.used_by.length ? "in " + m.used_by.join(", ") : "not used" }), el("td", {}, del));
   });
@@ -450,6 +459,7 @@ async function manageImages(key) {
     el("p", { text: "Accepts .qcow2, .img, .raw, .vmdk, .vhd, .vhdx, .vdi and .iso. Disks that are not qcow2 are converted to qcow2. Unzip .zip downloads first. Device and version are filled in from the file name; check them before uploading." }),
     field("Disk file", file), field("Version", version), isoBox, custom,
     el("h3", { text: "Images on the server" }),
+    el("p", { class: "note", text: "Network card: Catalog follows the EVE-NG template. Change it when a VM sees no ports or drops traffic; a node can also override it in its Settings. Takes effect when a node next starts." }),
     rows.length ? el("table", { class: "imgs" }, ...rows) : el("p", { text: "No images yet." }));
   if (upload) file.disabled = true;
 
@@ -1232,6 +1242,18 @@ function numberInput(value, onchange, opts = {}) {
     onchange: (e) => onchange(Number(e.target.value)) });
 }
 
+// network cards QEMU can give a VM; "" = inherit (from the image, or the catalog for an image)
+const NIC_NAMES = { "virtio-net-pci": "virtio", "e1000": "e1000 (Intel)", "e1000e": "e1000e", "vmxnet3": "vmxnet3 (VMware)",
+  "rtl8139": "rtl8139 (Realtek)", "e1000-82545em": "e1000-82545em", "i82559er": "i82559er", "i82557b": "i82557b", "pcnet": "pcnet" };
+const nicName = (nic) => NIC_NAMES[nic] || nic;
+function nicSelect(value, inherited, onchange, opts = {}) {
+  const s = el("select", { disabled: opts.disabled, onchange: (e) => onchange(e.target.value) },
+    el("option", { value: "", text: `${opts.inheritLabel || "Default"}: ${nicName(inherited)}` }),
+    ...state.tpl.nics.map((n) => el("option", { value: n, text: nicName(n) })));
+  s.value = value || "";
+  return s;
+}
+
 function textInput(value, onchange) {
   return el("input", { type: "text", value, onchange: (e) => onchange(e.target.value.trim()) });
 }
@@ -1319,8 +1341,13 @@ function renderNode(box, n) {
     field("Name", textInput(n.name, (v) => v && patch({ name: v }))),
     field("Interfaces", numberInput(n.ifaces, (v) => patch({ ifaces: v }), { min: 1, max: 16, disabled: running })),
     field("RAM (MB)", numberInput(n.ram, (v) => patch({ ram: v }), { min: 32, step: 32, disabled: running })));
-  if (n.template === "qemu") box.append(field("vCPU", numberInput(n.cpu, (v) => patch({ cpu: v }), { min: 1, max: 8, disabled: running })));
-  if (running) box.append(el("p", { class: "note", text: "Stop the node to change interfaces or memory." }));
+  if (n.template === "qemu") {
+    const img = state.tpl.qemu_images.find((m) => m.name === n.image);
+    box.append(field("vCPU", numberInput(n.cpu, (v) => patch({ cpu: v }), { min: 1, max: 8, disabled: running })),
+      field("Network card", nicSelect(n.nic, img?.nic || "virtio-net-pci", (v) => patch({ nic: v }),
+        { disabled: running, inheritLabel: "Image" })));
+  }
+  if (running) box.append(el("p", { class: "note", text: "Stop the node to change interfaces, memory or network card." }));
 
   const used = new Map(linksOf(n.id));
   const t = el("table");

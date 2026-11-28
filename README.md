@@ -175,6 +175,10 @@ image tampil abu-abu; klik untuk download dari ishare2 atau upload sendiri.
 - Network card juga mengikuti EVE-NG: template yang tidak menyebut `qemu_nic` memakai e1000 (NX-OSv 9K, vEOS,
   CSR1000v, ASAv, vSRX, Palo Alto, Windows, dan lainnya). Kartu virtio dijalankan dengan `ctrl_vlan=off`, jadi
   QEMU tidak membuang frame VLAN yang tidak didaftarkan guest. Trunk 802.1Q meneruskan semua VLAN seperti kabel.
+- Network card bisa diganti dari web: per image di **Download / upload VM image → Images on the server**
+  (berlaku untuk semua node image itu, disimpan di `netlab.json`; "Catalog" kembali ke setelan katalog), atau per node
+  di **Settings → Network card** ("Image" mengikuti image). Pilihan: virtio, e1000, e1000e, vmxnet3, rtl8139,
+  e1000-82545em, i82559er, i82557b, pcnet. Berlaku saat node dijalankan berikutnya; node harus berhenti dulu.
 - Node baru diberi nama sesuai perangkatnya: `CE12800-1`, `vIOS-L2-1`, `NE40E-1`, `NXOSv9K-1`, `MikroTik-1`,
   `vMX-VCP-1` + `vMX-VFP-1`, `FRR-1`, `PC-1`. Image upload di luar katalog memakai labelnya tanpa nama vendor
   (label "Huawei NE40" → `NE40-1`). Nama tetap bisa diganti lewat menu **Rename**.

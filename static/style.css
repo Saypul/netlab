@@ -150,7 +150,7 @@ label.stack select { display: block; width: 100%; margin-top: 4px; color: var(--
 /* inspector */
 .field { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
 .field label { color: var(--mute); }
-.field input { width: 100%; }
+.field input, .field select { width: 100%; min-width: 0; }
 .big { font-size: 28px; font-weight: 700; letter-spacing: -.03em; margin: 0 0 2px; word-break: break-all; }
 .sub { color: var(--mute); margin: 0 0 16px; }
 .state { display: inline-block; font-weight: 700; }

@@ -171,6 +171,11 @@ def ishare2_cancel():
     return ishare.cancel()
 
 
+@app.patch("/api/images/{name}", dependencies=[api])
+def update_image(name: str, body: dict = Body(...)):
+    return engine.set_image_nic(name, str(body.get("nic", "")))
+
+
 @app.delete("/api/images/{name}", dependencies=[api])
 def delete_image(name: str):
     engine.delete_image(name)

@@ -259,7 +259,8 @@ IMAGE_FORMATS = {"qcow2", "raw", "vmdk", "vpc", "vhdx", "vdi"}
 # settings a custom upload may set in netlab.json (never "extra": those are raw qemu arguments)
 IMAGE_META = {"label": str, "category": str, "ram": int, "cpu": int, "ifaces": int, "nic": str,
               "disk_if": str, "iface_prefix": str, "iface_start": int, "backspace": str}
-NICS = {"virtio-net-pci", "e1000", "e1000e", "vmxnet3", "rtl8139"}
+# network cards a VM can get, in the order the UI lists them (EVE-NG templates use all of these)
+NICS = ["virtio-net-pci", "e1000", "e1000e", "vmxnet3", "rtl8139", "e1000-82545em", "i82559er", "i82557b", "pcnet"]
 DISK_IFS = {"virtio", "ide", "scsi"}
 CATEGORIES = {"router", "switch", "firewall", "host", "other"}
 
@@ -283,7 +284,7 @@ def list_images():
         d = IMAGES / m["name"]
         size = sum(f.stat().st_size for f in d.iterdir() if f.is_file())
         out.append({"name": m["name"], "label": m["label"], "category": m["category"], "ram": m["ram"],
-                    "size": size, "iso": (d / "cdrom.iso").exists(), "used_by": _image_users(m["name"])})
+                    "nic": m["nic"], "catalog_nic": _catalog_meta(m["name"])["nic"], "size": size, "iso": (d / "cdrom.iso").exists(), "used_by": _image_users(m["name"])})
     return {"images": out, "free": disk_free(), "reserve": DISK_RESERVE}
 
 
@@ -389,6 +390,31 @@ def install_image(tmp, name, meta, filename="", disk_gb=8):
         shutil.rmtree(stage, ignore_errors=True)
 
 
+def _catalog_meta(name):
+    """What image_meta gives without the image's own netlab.json."""
+    key = _catalog_key(name)
+    return {"nic": QEMU_CATALOG.get(key, {}).get("nic", "virtio-net-pci")}
+
+
+def set_image_nic(name, nic):
+    """Network card for every node of this image (in its netlab.json); "" goes back to the catalog's."""
+    if not re.fullmatch(r"[A-Za-z0-9][\w.-]*", name) or not (IMAGES / name).is_dir():
+        raise LabError("no such image")
+    if nic and nic not in NICS:
+        raise LabError("unknown network card")
+    with _file_lock:
+        p = IMAGES / name / "netlab.json"
+        meta = json.loads(p.read_text()) if p.exists() else {}
+        if nic:
+            meta["nic"] = nic
+        else:
+            meta.pop("nic", None)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(meta, indent=1))
+        tmp.replace(p)
+    return image_meta(name)
+
+
 def delete_image(name):
     # leading [a-z0-9] rules out "." and ".." (which would point at IMAGES or its parent)
     if not re.fullmatch(r"[A-Za-z0-9][\w.-]*", name) or not (IMAGES / name).is_dir():
@@ -403,7 +429,7 @@ def templates():
     catalog = [{"key": k, "label": v["label"], "category": v["category"], "ram": v["ram"], "console": v.get("console"),
                 "icon": v.get("icon"), "vendor": v.get("vendor")}
                for k, v in sorted(QEMU_CATALOG.items(), key=lambda kv: kv[1]["label"].lower())]
-    return {"templates": TEMPLATES, "qemu_images": qemu_images(), "qemu_catalog": catalog, "clouds": clouds(),
+    return {"templates": TEMPLATES, "qemu_images": qemu_images(), "qemu_catalog": catalog, "clouds": clouds(), "nics": NICS,
             "qemu_available": bool(shutil.which("qemu-system-x86_64"))}
 
 
@@ -465,6 +491,15 @@ def update_node(lab_id, node_id, fields):
             if used and max(used) >= new:
                 raise LabError("an interface above that number is still connected")
             node["ifaces"] = new
+        if "nic" in fields:  # "" = the image's card
+            if fields["nic"] and fields["nic"] not in NICS:
+                raise LabError("unknown network card")
+            if fields["nic"] != node.get("nic", "") and node_state(lab_id, node) == "running":
+                raise LabError("stop the node before changing its network card")
+            if fields["nic"]:
+                node["nic"] = fields["nic"]
+            else:
+                node.pop("nic", None)
         for k in ("name", "x", "y", "ram", "cpu"):
             if k in fields:
                 node[k] = fields[k] if k == "name" else int(fields[k])
@@ -1015,7 +1050,7 @@ def _qemu_start(lab, node):
     if iso.exists():  # shared read-only; boot the disk, fall back to the CD while the disk is blank
         drives += ["-drive", f"file={iso},format=raw,media=cdrom,readonly=on,if=ide,index=2", "-boot", "order=cd"]
     port = _free_port()
-    nic = meta.get("nic", "virtio-net-pci")
+    nic = node.get("nic") if node.get("nic") in NICS else meta.get("nic", "virtio-net-pci")  # imports go unchecked
     if nic == "virtio-net-pci":  # no guest-programmed VLAN filter: a trunk carries every VLAN, like a cable
         nic += ",ctrl_vlan=off"
     args = [qemu, "-name", container_name(lab_id, nid), "-m", str(node.get("ram", 1024)),
